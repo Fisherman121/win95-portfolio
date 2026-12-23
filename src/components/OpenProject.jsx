@@ -105,7 +105,7 @@ function OpenProject() {
         return PROJECT_URLS.AiAgent;
 
     case '3dObject': 
-        return OWNER.github; 
+        return PROJECT_URLS['3dObject']; 
         
 
     case 'Fortune': 

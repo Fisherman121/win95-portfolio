@@ -102,7 +102,7 @@ export default function Footer() {
             className: "resume",
             imgSrc: resume,
             imgAlt: "resume",
-            spanText: "Links",
+            spanText: "Resume",
             arrow: true,
             onClick: () => {
                 setResumejectStartBar(!resumeStartBar)
@@ -489,7 +489,7 @@ export default function Footer() {
                                 : item === 'RecycleBin' && recycleBinLength > 0 ? bin
                                 : imageMapping(item)} alt={''} />
                             }
-                            <p>{item === 'Resume' ? 'Links' : item}</p>
+                            <p>{item}</p>
                         </div>
                     ))}
                 </div>

@@ -31,11 +31,15 @@ export const PROJECT_URLS = {
   Note: `${base}projects/claude-oss-bot.html`,
   AiAgent: `${base}projects/monaco-biscuit.html`,
   PixelPic: `${base}projects/garbage-detection.html`,
+  '3dObject': 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
 };
 export const PROJECT_LABELS = {
   Nft: 'App Review Insights',
   Note: 'PR Bot',
   AiAgent: 'Monaco-Biscuit',
   PixelPic: 'Garbage Detection',
+  '3dObject': 'Never Gonna Give You Up',
 };
 export const RESUME_URL = OWNER.github;
+// Official video on Rick Astley's YouTube channel (embedded, not copied).
+export const RICKROLL_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';

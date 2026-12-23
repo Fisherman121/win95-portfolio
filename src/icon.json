@@ -24,8 +24,7 @@
     "size": 30,
     "type": "folder",
     "x": 2,
-    "y": 2,
-    "label": "Links"
+    "y": 2
   },
   {
     "name": "Project",
@@ -253,7 +252,7 @@
   {
     "name": "Github",
     "pic": "Github",
-    "folderId": "Resume",
+    "folderId": "Desktop",
     "size": 15,
     "type": ".exe",
     "x": 27,
@@ -375,5 +374,17 @@
     "category": "Productivity",
     "description": "Team hackathon project: garbage detection with YOLOv5 and role-based dashboards.",
     "label": "Garbage Detection"
+  },
+  {
+    "name": "3dObject",
+    "pic": "Winamp",
+    "folderId": "Desktop",
+    "size": 1000,
+    "type": ".exe",
+    "x": 36,
+    "y": 36,
+    "category": "Games",
+    "description": "Plays the official Never Gonna Give You Up video.",
+    "label": "Never Gonna Give You Up"
   }
 ]

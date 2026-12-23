@@ -1,4 +1,4 @@
-import { PROJECT_URLS, OWNER, RESUME_URL } from '../../config';
+import { PROJECT_URLS, OWNER, RESUME_URL, RICKROLL_URL } from '../../config';
 import MyComputer from '../../assets/pc.png'
 import About from '../../assets/ipng.png'
 import Resume from '../../assets/folder.png'
@@ -277,8 +277,8 @@ export function handleDoubleClickiframe(name, setOpenProjectExpand, setProjectUr
     break;
 
     case '3dObject': 
-        setProjectUrl(OWNER.github); 
-        setBackTrackIe(prev => [...prev, OWNER.github]);
+        setProjectUrl(PROJECT_URLS['3dObject']); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS['3dObject']]);
     break;
 
     case 'Fortune': 
@@ -320,8 +320,8 @@ export function handleDoubleTapiframeMobile(name, lastTapTime, setLastTapTime, s
         break;
 
         case '3dObject': 
-        setProjectUrl(OWNER.github); 
-        setBackTrackIe(prev => [...prev, OWNER.github]);
+        setProjectUrl(PROJECT_URLS['3dObject']); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS['3dObject']]);
         break;
 
         case 'Fortune': 
@@ -351,7 +351,7 @@ export function handleDoubleClickEnterLink(name, handleshow) {
     case 'Nft': window.open(PROJECT_URLS.Nft, '_blank'); break;
     case 'Note': window.open(PROJECT_URLS.Note, '_blank'); break;
     case 'Type': window.open(OWNER.github, '_blank'); break;
-    case '3dObject': window.open(OWNER.github, '_blank'); break;
+    case '3dObject': window.open(RICKROLL_URL, '_blank'); break;
     case 'Fortune': window.open(OWNER.github, '_blank'); break;
     case 'Github': 
       handleshow('Github'); 
@@ -370,7 +370,7 @@ if (now - lastTapTime < 300) {
     case 'Note': window.open(PROJECT_URLS.Note, '_blank'); break;
     case 'Type': window.open(OWNER.github, '_blank'); break;
     case 'Github': window.open(OWNER.github, '_blank'); break;
-    case '3dObject': window.open(OWNER.github, '_blank'); break;
+    case '3dObject': window.open(RICKROLL_URL, '_blank'); break;
     case 'Fortune': window.open(OWNER.github, '_blank'); break;
     default: break; 
   }
