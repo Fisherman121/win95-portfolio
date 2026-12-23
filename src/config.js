@@ -8,10 +8,11 @@ export const OWNER = {
 
 const env = import.meta.env;
 
-// EmailJS (Mail window). Create a free EmailJS account and set these to turn the contact form on.
+// EmailJS (Mail window). Service and template IDs are not secret. The public key comes from the
+// VITE_EMAILJS_PUBLIC_KEY repo variable at build time (GitHub > Settings > Secrets and variables > Actions > Variables).
 export const EMAILJS = {
-  serviceId: env.VITE_EMAILJS_SERVICE_ID || '',
-  templateId: env.VITE_EMAILJS_TEMPLATE_ID || '',
+  serviceId: env.VITE_EMAILJS_SERVICE_ID || 'service_xs5m2ve',
+  templateId: env.VITE_EMAILJS_TEMPLATE_ID || 'template_ciotqtt',
   publicKey: env.VITE_EMAILJS_PUBLIC_KEY || '',
 };
 export const EMAIL_ENABLED = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);

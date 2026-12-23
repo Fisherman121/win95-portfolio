@@ -39,6 +39,8 @@ const form = useRef();
       return
     }
 
+    form.current.elements.time.value = new Date().toLocaleString();
+
     emailjs
       .sendForm(EMAILJS.serviceId, EMAILJS.templateId, form.current, {
         publicKey: EMAILJS.publicKey,
@@ -173,6 +175,8 @@ const form = useRef();
             {/* ------------------ EMAIL JS -------------------------- */}
 
             <form ref={form} onSubmit={sendEmail}>
+              <input type="hidden" name="title" value="message from your portfolio" />
+              <input type="hidden" name="time" value="" />
 
               <div className="form_container">
                 <div className="to_container">
@@ -188,7 +192,7 @@ const form = useRef();
                   >
                     <p>Name</p>
                   </div>
-                  <input className="myemail_container" type="text" name="from_name" required ref={focusName} style={{background: 'white'}} />
+                  <input className="myemail_container" type="text" name="name" required ref={focusName} style={{background: 'white'}} />
                 </div>
                 <div className="to_container" 
                   onClick={() => focusEmail.current.focus()} 
@@ -197,7 +201,7 @@ const form = useRef();
                   <div className="to_icon" >
                     <p>Email</p>
                   </div>
-                  <input className="myemail_container" type="email" name="from_email" ref={focusEmail} style={{background: 'white'}}  />
+                  <input className="myemail_container" type="email" name="email" ref={focusEmail} style={{background: 'white'}}  />
                 </div>
               </div>
               <textarea name="message" required placeholder='Enter your message here...'/>
