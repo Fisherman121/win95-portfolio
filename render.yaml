@@ -1,0 +1,13 @@
+# Render Blueprint for the MSN chat server (free plan).
+services:
+  - type: web
+    name: win95-chat
+    runtime: node
+    plan: free
+    rootDir: chat-server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /ping
+    envVars:
+      - key: ALLOWED_ORIGIN
+        value: https://fisherman121.github.io

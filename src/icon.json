@@ -24,7 +24,8 @@
     "size": 30,
     "type": "folder",
     "x": 2,
-    "y": 2
+    "y": 2,
+    "label": "Links"
   },
   {
     "name": "Project",
@@ -78,17 +79,6 @@
     "y": 7,
     "category": "Utilities",
     "description": "Media player for playing music and audio files."
-  },
-  {
-    "name": "ResumeFile",
-    "pic": "ResumeFile",
-    "folderId": "Resume",
-    "size": 28,
-    "type": ".exe",
-    "x": 8,
-    "y": 8,
-    "category": "Productivity",
-    "description": "Digital resume file containing work experience and skills."
   },
   {
     "name": "Nft",
@@ -272,17 +262,6 @@
     "description": "Tool for accessing and managing code repositories online."
   },
   {
-    "name": "WebResume",
-    "pic": "WebResume",
-    "folderId": "Resume",
-    "size": 2100,
-    "type": ".exe",
-    "x": 28,
-    "y": 28,
-    "category": "Productivity",
-    "description": "Interactive web-based resume showcasing personal work and experience."
-  },
-  {
     "name": "AiAgent",
     "pic": "AiAgent",
     "folderId": "Project",
@@ -384,5 +363,17 @@
     "type": ".exe",
     "x": 41,
     "y": 41
+  },
+  {
+    "name": "PixelPic",
+    "pic": "PixelPic",
+    "folderId": "Project",
+    "size": 3000,
+    "type": ".exe",
+    "x": 40,
+    "y": 40,
+    "category": "Productivity",
+    "description": "Team hackathon project: garbage detection with YOLOv5 and role-based dashboards.",
+    "label": "Garbage Detection"
   }
 ]

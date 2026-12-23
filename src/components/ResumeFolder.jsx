@@ -109,7 +109,7 @@ function ResumeFolder() {
         >
           <div className="folder_barname">
             <img src={Resume} alt="Resume" />
-            <span>Resume</span>
+            <span>Links</span>
           </div>
           <div className="folder_barbtn">
             <div onClick={ !isTouchDevice ? (e) => {

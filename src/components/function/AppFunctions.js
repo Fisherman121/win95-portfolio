@@ -287,8 +287,8 @@ export function handleDoubleClickiframe(name, setOpenProjectExpand, setProjectUr
     break;
 
     case 'PixelPic': 
-        setProjectUrl(OWNER.github); 
-        setBackTrackIe(prev => [...prev, OWNER.github]);
+        setProjectUrl(PROJECT_URLS.PixelPic); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.PixelPic]);
     break;
 
     case 'IE': 
@@ -330,8 +330,8 @@ export function handleDoubleTapiframeMobile(name, lastTapTime, setLastTapTime, s
         break;
 
         case 'PixelPic': 
-        setProjectUrl(OWNER.github); 
-        setBackTrackIe(prev => [...prev, OWNER.github]);
+        setProjectUrl(PROJECT_URLS.PixelPic); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.PixelPic]);
         break;
 
         case 'IE': 

@@ -113,7 +113,7 @@ function OpenProject() {
 
 
     case 'PixelPic': 
-        return OWNER.github; 
+        return PROJECT_URLS.PixelPic; 
 
     case 'IE': 
         return'https://www.google.com/search?igu=1';

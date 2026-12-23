@@ -28,12 +28,14 @@ function MyBioFolder() {
 
    const technologyText = ( // don't have to use DangerousHTML
     <>
-        I build full-stack applications, mostly with <span>Java</span>,{' '}
-        <span>Spring Boot</span> and <span>SQL</span>, using <span>Git</span>,{' '}
-        <span>Jenkins</span> and <span>Linux</span> day to day.
-        On my own projects I use <span>Python</span>, <span>JavaScript</span>,{' '}
-        <span>Node.js</span> and <span>React</span> for scrapers, automation
-        and tools that call language models.
+        I write <span>Python</span>, <span>Java</span>, <span>C</span>,{' '}
+        <span>JavaScript</span>, <span>SQL</span> and some <span>Rust</span>.
+        For web apps I use <span>React</span>, <span>Next.js</span>,{' '}
+        <span>Node.js</span>, <span>Express</span> and <span>Flask</span>,
+        with <span>MySQL</span>, <span>MongoDB</span> or <span>SQLite</span>.
+        I've also worked with <span>OpenCV</span> and <span>YOLO</span>,
+        map libraries like <span>Leaflet</span> and <span>PostGIS</span>,
+        and <span>Flutter</span> for mobile.
     </>
   );
 
@@ -47,16 +49,18 @@ function MyBioFolder() {
         <br />
         <strong>Information:</strong>
         <br />
-        <span>Viren</span>
+        <span>Viren Bahure</span>
         <br />
         <span>Software developer</span>
         <br />
-        <span>About 2 years, full-stack</span>
+        <span>B.Tech CSE, MIT Aurangabad</span>
+        <br />
+        <span>CGPA 9.02</span>
         <br />
         <br />
         <strong>Location: </strong>
         <br />
-        <span>India</span>
+        <span>Aurangabad, India</span>
         <br />
         <span>Open to freelance work</span>
         <br />
@@ -66,10 +70,11 @@ function MyBioFolder() {
 
   const hobbyText = ( // don't have to use DangerousHTML
     <>
-        Outside work I build side projects: an Apify actor that reads
-        App Store reviews, a bot that fixes small issues in open-source
-        projects, and a browser code editor. When I'm away from the
-        keyboard I like playing games on my PC.
+        I do competitive programming (peak 2179 on Codeforces)
+        and have won 8 hackathons. I was technical lead on my
+        college's Student Council. Away from the keyboard I play
+        chess, and took 2nd place in a FIDE-rated tournament
+        held by Chessgurukul.
     </>
   );
 

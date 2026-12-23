@@ -16,8 +16,8 @@ The site is built for GitHub Pages at `/win95-portfolio/` (see `base` in `vite.c
 
 ## What's changed from the original
 
-- My details in About, Resume and the project pages (`public/projects/`, `public/resume.html`).
-- Project icons open my three projects: App Store Review Insights, claude-oss-bot and Monaco-Biscuit.
+- My details in About and the project pages (`public/projects/`).
+- Project icons open my projects: App Store Review Insights, claude-oss-bot, Monaco-Biscuit and Smart Garbage Detection.
 - The original author's analytics tag, email keys, chat and news servers are removed. Each backend is now optional and set by environment variables (below).
 - The Winamp track is an original 8-bit tune instead of a commercial song.
 
@@ -43,3 +43,14 @@ npm start        # PORT=8080 by default
 ```
 
 Messages are kept in memory (last 200). Set `HISTORY_FILE` to keep them in a file, and `ALLOWED_ORIGIN` to your site's address.
+
+### Hosting the chat server on Render
+
+`render.yaml` sets up the chat server as a free Render web service. In Render, choose New > Blueprint and pick this repo. When it's live, build the site with:
+
+```
+VITE_CHAT_HTTP_URL=https://<your-service>.onrender.com
+VITE_CHAT_WS_URL=wss://<your-service>.onrender.com
+```
+
+A free Render service goes to sleep after 15 minutes without traffic and takes about a minute to wake, and it forgets messages when it restarts.

@@ -30,10 +30,12 @@ export const PROJECT_URLS = {
   Nft: `${base}projects/app-review-insights.html`,
   Note: `${base}projects/claude-oss-bot.html`,
   AiAgent: `${base}projects/monaco-biscuit.html`,
+  PixelPic: `${base}projects/garbage-detection.html`,
 };
-export const RESUME_URL = `${base}resume.html`;
 export const PROJECT_LABELS = {
   Nft: 'App Review Insights',
   Note: 'PR Bot',
   AiAgent: 'Monaco-Biscuit',
+  PixelPic: 'Garbage Detection',
 };
+export const RESUME_URL = OWNER.github;

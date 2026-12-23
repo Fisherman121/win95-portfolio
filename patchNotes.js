@@ -3,8 +3,8 @@ const patchNotes = [
     "head": "**Viren's version**",
     "date": "2026-12-23",
     "notes": [
-      "My details in About and Resume",
-      "Project folder now holds App Review Insights, PR Bot and Monaco-Biscuit",
+      "My details in About",
+      "Project folder now holds App Review Insights, PR Bot, Monaco-Biscuit and Garbage Detection",
       "Mail, MSN chat and News run on my own settings (off until set up)",
       "Original design and code by Yute, used under the MIT License"
     ]
