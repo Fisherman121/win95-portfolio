@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-oss-bot</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="wrap">
+<h1>claude-oss-bot</h1>
+<p class="kind">Open-source PR bot · 2026</p>
+<p class="summary">Finds small, well-defined issues in open-source projects, fixes them and opens a pull request from my GitHub account.</p>
+<img class="shot" src="img/oss-pr-bot.jpg" alt="A merged pull request opened by the bot in the kiss-translator project">
+<h2>What it does</h2>
+<ul><li>Searches GitHub for open, unclaimed issues and checks each repo&#x27;s contributing rules first. Repos that ban AI contributions or need a CLA are skipped.</li><li>A free model (Gemini or a local Ollama model) plans and writes the fix. Claude reviews every fix before anything is pushed.</li><li>The coder runs without GitHub credentials, so project code can&#x27;t push or call the API.</li><li>Caps open PRs, waits between them, answers maintainer feedback and says in every PR that it was opened by an automated pipeline.</li><li>Fixes have been merged in obsidian-git, kiss-translator, alexa_media_player and ha-anker-solix.</li><li>Runs unattended on Windows, with a small dashboard and a daily digest.</li></ul>
+<h2>Built with</h2>
+<ul class="stack"><li>PowerShell</li><li>GitHub API</li><li>Gemini API</li><li>Ollama</li><li>Claude</li><li>Node.js</li><li>Vite</li></ul>
+<h2>Links</h2>
+<p><a class="btn" href="https://github.com/Fisherman121/claude-oss-bot" target="_blank" rel="noopener">Source on GitHub</a></p>
+</div>
+</body>
+</html>

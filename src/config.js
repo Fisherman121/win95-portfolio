@@ -1,0 +1,39 @@
+// Site owner details and optional backends.
+// Backends are off unless their environment variables are set at build time (see README).
+
+export const OWNER = {
+  name: 'Viren',
+  github: 'https://github.com/Fisherman121',
+};
+
+const env = import.meta.env;
+
+// EmailJS (Mail window). Create a free EmailJS account and set these to turn the contact form on.
+export const EMAILJS = {
+  serviceId: env.VITE_EMAILJS_SERVICE_ID || '',
+  templateId: env.VITE_EMAILJS_TEMPLATE_ID || '',
+  publicKey: env.VITE_EMAILJS_PUBLIC_KEY || '',
+};
+export const EMAIL_ENABLED = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
+
+// MSN live chat backend (HTTP base for history, WebSocket URL for live messages).
+export const CHAT_HTTP_URL = env.VITE_CHAT_HTTP_URL || '';
+export const CHAT_WS_URL = env.VITE_CHAT_WS_URL || '';
+export const CHAT_ENABLED = Boolean(CHAT_HTTP_URL && CHAT_WS_URL);
+
+// News feed backend for the taskbar clock pop-up.
+export const NEWS_URL = env.VITE_NEWS_URL || '';
+
+// Project pages shown in the Internet Explorer window.
+const base = env.BASE_URL || '/';
+export const PROJECT_URLS = {
+  Nft: `${base}projects/app-review-insights.html`,
+  Note: `${base}projects/claude-oss-bot.html`,
+  AiAgent: `${base}projects/monaco-biscuit.html`,
+};
+export const RESUME_URL = `${base}resume.html`;
+export const PROJECT_LABELS = {
+  Nft: 'App Review Insights',
+  Note: 'PR Bot',
+  AiAgent: 'Monaco-Biscuit',
+};

@@ -1,0 +1,16 @@
+{
+  "name": "win95-portfolio-chat-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Small live chat backend for the MSN window of the Windows 95 portfolio.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
