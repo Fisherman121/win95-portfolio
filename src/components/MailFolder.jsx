@@ -52,7 +52,8 @@ const form = useRef();
           form.current.reset();
         },
         (error) => {
-          console.log('FAILED...', error.text);
+          console.log('FAILED...', error?.text || error);
+          alert(`Sorry, the message didn't send (${error?.text || 'unknown error'}). You can find me on GitHub: ${OWNER.github}`)
         },
       );
   };
