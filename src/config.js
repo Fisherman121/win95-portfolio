@@ -18,8 +18,8 @@ export const EMAILJS = {
 export const EMAIL_ENABLED = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
 
 // MSN live chat backend (HTTP base for history, WebSocket URL for live messages).
-export const CHAT_HTTP_URL = env.VITE_CHAT_HTTP_URL || '';
-export const CHAT_WS_URL = env.VITE_CHAT_WS_URL || '';
+export const CHAT_HTTP_URL = env.VITE_CHAT_HTTP_URL || 'https://win95-chat.onrender.com';
+export const CHAT_WS_URL = env.VITE_CHAT_WS_URL || 'wss://win95-chat.onrender.com';
 export const CHAT_ENABLED = Boolean(CHAT_HTTP_URL && CHAT_WS_URL);
 
 // News feed backend for the taskbar clock pop-up.
