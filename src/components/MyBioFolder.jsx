@@ -51,7 +51,7 @@ function MyBioFolder() {
         <br />
         <span>Viren Bahure</span>
         <br />
-        <span>Software developer</span>
+        <span>Software developer at HSBC (GTS)</span>
         <br />
         <span>B.Tech CSE, MIT Aurangabad</span>
         <br />
