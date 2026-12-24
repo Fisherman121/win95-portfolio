@@ -2,11 +2,7 @@
 
 My portfolio as a Windows 95 desktop: About, Resume, Projects, Mail, MSN chat, Minesweeper, Winamp, Paint and more.
 
-Based on [wins95Portfolio](https://github.com/Yuteoctober/wins95Portfolio) by Yute, used under the MIT License (see `LICENSE`). Credit for the original design and code goes to him.
-
-## Terminal credit
-
-The Terminal window (`public/terminal/`) is based on [terminal](https://github.com/noel-friedrich/terminal) by Noel Friedrich, used under the MIT License (see `public/terminal/LICENSE`).
+Based on [wins95Portfolio] by Yute, used under the MIT License (see `LICENSE`). Credit for the original design and code goes to him.
 
 ## Music credit
 
