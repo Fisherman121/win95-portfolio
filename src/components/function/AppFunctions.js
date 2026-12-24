@@ -34,7 +34,7 @@ import aiagent from '../../assets/ai_robot.png'
 import cat from '../../assets/catpic.png'
 import patch from '../../assets/patch.png'
 import ThreedObject from '../../assets/3dObject.png'
-import Fortune from '../../assets/fortune.png'
+import Fortune from '../../assets/terminal.png'
 import run from '../../assets/run.png'
 import backarrow from '../../assets/backarrow.png'
 import tile from '../../assets/tile.png'
@@ -282,8 +282,8 @@ export function handleDoubleClickiframe(name, setOpenProjectExpand, setProjectUr
     break;
 
     case 'Fortune': 
-        setProjectUrl(OWNER.github); 
-        setBackTrackIe(prev => [...prev, OWNER.github]);
+        setProjectUrl(PROJECT_URLS.Fortune); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.Fortune]);
     break;
 
     case 'PixelPic': 
@@ -325,8 +325,8 @@ export function handleDoubleTapiframeMobile(name, lastTapTime, setLastTapTime, s
         break;
 
         case 'Fortune': 
-        setProjectUrl(OWNER.github); 
-        setBackTrackIe(prev => [...prev, OWNER.github]);
+        setProjectUrl(PROJECT_URLS.Fortune); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.Fortune]);
         break;
 
         case 'PixelPic': 
@@ -352,7 +352,7 @@ export function handleDoubleClickEnterLink(name, handleshow) {
     case 'Note': window.open(PROJECT_URLS.Note, '_blank'); break;
     case 'Type': window.open(OWNER.github, '_blank'); break;
     case '3dObject': window.open(RICKROLL_URL, '_blank'); break;
-    case 'Fortune': window.open(OWNER.github, '_blank'); break;
+    case 'Fortune': window.open(PROJECT_URLS.Fortune, '_blank'); break;
     case 'Github': 
       handleshow('Github'); 
       break;
@@ -371,7 +371,7 @@ if (now - lastTapTime < 300) {
     case 'Type': window.open(OWNER.github, '_blank'); break;
     case 'Github': window.open(OWNER.github, '_blank'); break;
     case '3dObject': window.open(RICKROLL_URL, '_blank'); break;
-    case 'Fortune': window.open(OWNER.github, '_blank'); break;
+    case 'Fortune': window.open(PROJECT_URLS.Fortune, '_blank'); break;
     default: break; 
   }
 }

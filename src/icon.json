@@ -386,5 +386,17 @@
     "category": "Games",
     "description": "Plays the official Never Gonna Give You Up video.",
     "label": "Never Gonna Give You Up"
+  },
+  {
+    "name": "Fortune",
+    "pic": "Fortune",
+    "folderId": "Desktop",
+    "size": 6700,
+    "type": ".exe",
+    "x": 43,
+    "y": 43,
+    "category": "Productivity",
+    "description": "A command-line terminal in the browser, based on Noel Friedrich's open-source terminal (MIT).",
+    "label": "Terminal"
   }
 ]

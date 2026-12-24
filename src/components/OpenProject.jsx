@@ -109,7 +109,7 @@ function OpenProject() {
         
 
     case 'Fortune': 
-        return OWNER.github;
+        return PROJECT_URLS.Fortune;
 
 
     case 'PixelPic': 

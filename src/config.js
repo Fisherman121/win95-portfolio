@@ -33,6 +33,7 @@ export const PROJECT_URLS = {
   AiAgent: `${base}projects/monaco-biscuit.html`,
   PixelPic: `${base}projects/garbage-detection.html`,
   '3dObject': 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+  Fortune: `${base}terminal/index.html`,
 };
 export const PROJECT_LABELS = {
   Nft: 'App Review Insights',
@@ -40,6 +41,7 @@ export const PROJECT_LABELS = {
   AiAgent: 'Monaco-Biscuit',
   PixelPic: 'Garbage Detection',
   '3dObject': 'Never Gonna Give You Up',
+  Fortune: 'Terminal',
 };
 export const RESUME_URL = OWNER.github;
 // Official video on Rick Astley's YouTube channel (embedded, not copied).
