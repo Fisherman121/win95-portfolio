@@ -34,6 +34,8 @@ export const PROJECT_URLS = {
   PixelPic: `${base}projects/garbage-detection.html`,
   '3dObject': 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
   Fortune: `${base}terminal/index.html`,
+  Dos: `${base}dos/index.html`,
+  CodeRun: `${base}coderun/index.html`,
 };
 export const PROJECT_LABELS = {
   Nft: 'App Review Insights',
@@ -42,6 +44,8 @@ export const PROJECT_LABELS = {
   PixelPic: 'Garbage Detection',
   '3dObject': 'Never Gonna Give You Up',
   Fortune: 'Terminal',
+  Dos: 'DOS Prompt',
+  CodeRun: 'Code Runner',
 };
 export const RESUME_URL = OWNER.github;
 // Official video on Rick Astley's YouTube channel (embedded, not copied).

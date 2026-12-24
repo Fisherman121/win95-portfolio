@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Runner</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #c0c0c0; font: 12px "MS Sans Serif", Tahoma, Arial, sans-serif; }
+  .app { display: flex; flex-direction: column; height: 100%; padding: 4px; gap: 4px; }
+  .bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  button, select {
+    font: inherit; background: #c0c0c0; padding: 3px 10px; cursor: pointer;
+    border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+  }
+  button:active { border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080; }
+  button:disabled { color: #808080; cursor: default; }
+  .tab.on { font-weight: bold; border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080; }
+  .sunken { border: 2px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #000; background: #fff; }
+  .panes { flex: 1; display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+  .editor-wrap { flex: 3; display: flex; min-height: 0; }
+  .lines { padding: 6px 4px; text-align: right; color: #808080; background: #e8e8e8; user-select: none; overflow: hidden; white-space: pre; }
+  textarea, .lines { font: 13px/18px Consolas, "Courier New", monospace; }
+  textarea { flex: 1; border: 0; outline: 0; resize: none; padding: 6px; tab-size: 4; white-space: pre; overflow: auto; }
+  .out-head { display: flex; justify-content: space-between; align-items: center; }
+  .output { flex: 2; min-height: 0; overflow: auto; margin: 0; padding: 6px; background: #000; color: #c0c0c0; font: 13px/18px Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-word; }
+  .output .err { color: #ff6b6b; } .output .info { color: #7fb3ff; }
+  .status { padding: 2px 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <button class="tab on" data-lang="python">Python</button>
+    <button class="tab" data-lang="javascript">JavaScript</button>
+    <span style="flex:1"></span>
+    <button id="run" title="Ctrl+Enter">&#9654; Run</button>
+    <button id="stop" disabled>Stop</button>
+    <button id="reset">Example</button>
+  </div>
+  <div class="panes">
+    <div class="editor-wrap sunken">
+      <div class="lines" id="lines">1</div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+    <div class="out-head"><span>Output</span><button id="clear">Clear</button></div>
+    <pre class="output sunken" id="out"></pre>
+  </div>
+  <div class="status sunken" id="status">Ready. Your code runs in your own browser.</div>
+</div>
+<script>
+const PYODIDE = new URL('pyodide/', location.href).href;
+const PY_PACKAGES = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
+const EXAMPLES = {
+  python: `# Python runs here with Pyodide.
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+for i in range(10):
+    print(i, fib(i))
+
+name = "Windows 95"
+print(f"Hello from {name}!")
+`,
+  javascript: `// JavaScript runs in a sandboxed worker.
+const primes = [];
+for (let n = 2; primes.length < 10; n++) {
+  if (primes.every(p => n % p)) primes.push(n);
+}
+console.log("First 10 primes:", primes.join(", "));
+
+const words = ["dos", "terminal", "winamp", "paint"];
+console.log(words.map(w => w.toUpperCase()));
+`
+};
+const saved = JSON.parse(localStorage.getItem('coderun') || '{}');
+let lang = saved.lang || 'python';
+const code = { python: saved.python ?? EXAMPLES.python, javascript: saved.javascript ?? EXAMPLES.javascript };
+
+const $ = id => document.getElementById(id);
+const ta = $('code'), out = $('out'), lines = $('lines'), statusEl = $('status');
+let worker = null, timer = null;
+
+function save() { code[lang] = ta.value; localStorage.setItem('coderun', JSON.stringify({ lang, ...code })); }
+function renderLines() {
+  const n = ta.value.split('\n').length;
+  lines.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+  lines.scrollTop = ta.scrollTop;
+}
+let ready = false;
+function setLang(l) {
+  if (ready) save();
+  lang = l; ta.value = code[lang]; renderLines(); ready = true; save();
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+}
+function print(text, cls) {
+  const span = document.createElement('span');
+  if (cls) span.className = cls;
+  span.textContent = text.endsWith('\n') ? text : text + '\n';
+  out.appendChild(span); out.scrollTop = out.scrollHeight;
+}
+function setRunning(on, msg) {
+  $('run').disabled = on; $('stop').disabled = !on; statusEl.textContent = msg;
+}
+
+const workerSrc = {
+  javascript: `
+    const fmt = v => typeof v === 'string' ? v : (() => { try { return JSON.stringify(v); } catch { return String(v); } })();
+    const send = (kind, args) => postMessage({ kind, text: args.map(fmt).join(' ') });
+    self.console = { log: (...a) => send('out', a), info: (...a) => send('out', a), warn: (...a) => send('err', a), error: (...a) => send('err', a) };
+    onmessage = async (e) => {
+      try {
+        const AsyncFunction = (async () => {}).constructor;
+        await new AsyncFunction(e.data)();
+        postMessage({ kind: 'done' });
+      } catch (err) { postMessage({ kind: 'err', text: String(err && err.stack || err) }); postMessage({ kind: 'done' }); }
+    };`,
+  python: `
+    let py = null;
+    onmessage = async (e) => {
+      try {
+        if (!py) {
+          postMessage({ kind: 'status', text: 'Loading Python (first run only)...' });
+          const { loadPyodide } = await import('${PYODIDE}pyodide.mjs');
+          py = await loadPyodide({ indexURL: '${PYODIDE}', packageBaseUrl: '${PY_PACKAGES}' });
+          py.setStdout({ batched: t => postMessage({ kind: 'out', text: t }) });
+          py.setStderr({ batched: t => postMessage({ kind: 'err', text: t }) });
+        }
+        postMessage({ kind: 'status', text: 'Running...' });
+        await py.loadPackagesFromImports(e.data);
+        await py.runPythonAsync(e.data);
+      } catch (err) { postMessage({ kind: 'err', text: String(err && err.message || err) }); }
+      postMessage({ kind: 'done' });
+    };`
+};
+const workers = {};
+function getWorker(l) {
+  if (!workers[l]) {
+    const url = URL.createObjectURL(new Blob([workerSrc[l]], { type: 'text/javascript' }));
+    workers[l] = new Worker(url, { type: 'module' });
+  }
+  return workers[l];
+}
+function stop(msg) {
+  if (worker) { worker.terminate(); for (const k in workers) if (workers[k] === worker) delete workers[k]; worker = null; }
+  clearTimeout(timer); setRunning(false, msg || 'Stopped.');
+}
+function run() {
+  save(); out.textContent = '';
+  worker = getWorker(lang);
+  const started = performance.now();
+  setRunning(true, 'Running...');
+  if (lang === 'javascript') timer = setTimeout(() => { print('Stopped: ran longer than 10 seconds.', 'err'); stop('Stopped after 10 seconds.'); }, 10000);
+  worker.onmessage = ({ data }) => {
+    if (data.kind === 'out') print(data.text);
+    else if (data.kind === 'err') print(data.text, 'err');
+    else if (data.kind === 'status') statusEl.textContent = data.text;
+    else if (data.kind === 'done') { clearTimeout(timer); setRunning(false, `Finished in ${((performance.now() - started) / 1000).toFixed(2)} s.`); }
+  };
+  worker.onerror = (e) => { print(String(e.message || 'Worker error'), 'err'); stop('Error.'); };
+  worker.postMessage(ta.value);
+}
+
+ta.addEventListener('input', () => { renderLines(); save(); });
+ta.addEventListener('scroll', () => { lines.scrollTop = ta.scrollTop; });
+ta.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); return; }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const s = ta.selectionStart, en = ta.selectionEnd;
+    ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(en);
+    ta.selectionStart = ta.selectionEnd = s + 4; renderLines(); save();
+  }
+});
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$('run').onclick = run;
+$('stop').onclick = () => { print('Stopped.', 'info'); stop(); };
+$('clear').onclick = () => { out.textContent = ''; };
+$('reset').onclick = () => { ta.value = EXAMPLES[lang]; renderLines(); save(); };
+setLang(lang);
+</script>
+</body>
+</html>

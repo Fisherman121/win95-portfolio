@@ -398,5 +398,29 @@
     "category": "Productivity",
     "description": "A command-line terminal with tools and games.",
     "label": "Terminal"
+  },
+  {
+    "name": "Dos",
+    "pic": "Dos",
+    "folderId": "Desktop",
+    "size": 2300,
+    "type": ".exe",
+    "x": 44,
+    "y": 44,
+    "category": "Games",
+    "description": "A real DOS emulator running in the browser.",
+    "label": "DOS Prompt"
+  },
+  {
+    "name": "CodeRun",
+    "pic": "CodeRun",
+    "folderId": "Desktop",
+    "size": 13000,
+    "type": ".exe",
+    "x": 45,
+    "y": 45,
+    "category": "Productivity",
+    "description": "Write and run Python or JavaScript in the browser.",
+    "label": "Code Runner"
   }
 ]

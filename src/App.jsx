@@ -337,6 +337,10 @@ function App() {
       localStorage.clear();
       location.reload();
     }
+    // add newer apps to desktops saved before they existed
+    const newApps = ['Fortune', 'Dos', 'CodeRun'];
+    const missing = iconInfo.filter(i => newApps.includes(i.name) && !desktopIcon.find(d => d.name === i.name));
+    if (missing.length) setDesktopIcon(prev => [...prev, ...missing]);
   },[])
 
 
@@ -1522,6 +1526,8 @@ function ObjectState() {
     { name: 'PixelPic',    setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 159, 186, 0.85)', size: 'small' },
     { name: 'IE',          setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 159, 186, 0.85)', size: 'small' },
     { name: 'Fortune',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(224, 88, 43, 0.85)', size: 'small' },
+    { name: 'Dos',         setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 0, 170, 0.85)', size: 'small' },
+    { name: 'CodeRun',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(20, 120, 60, 0.85)', size: 'small' },
     { name: 'Winamp',      setter: setWinampExpand,     usestate: WinampExpand,     color: 'rgba(105, 136, 145, 0.85)', size: 'small' },
     { name: 'ResumeFile',  setter: setResumeFileExpand, usestate: ResumeFileExpand, color: 'rgba(133, 165, 67, 0.85)', size: 'small' },
     { name: 'MineSweeper', setter: setMineSweeperExpand,usestate: MineSweeperExpand,color: 'rgba(187, 51, 48, 0.85)', size: 'small' },
@@ -1570,14 +1576,13 @@ function iconFocusIcon(name) { // if focus on one, the rest goes unfocus
 
   const passedName = name.toLowerCase().split(' ').join('');
 
-  const updateddesktopIcon = desktopIcon.map(icon => {
+  setDesktopIcon(prev => prev.map(icon => {
     const iconName = icon.name.toLowerCase().split(' ').join('');
     if ('focus' in icon) { // check if focus is in the object
       return { ...icon, focus: iconName === passedName }; // return new focus if matched
     }
     return { ...icon, focus: false }; // return all false if no found
-  });
-  setDesktopIcon(updateddesktopIcon);
+  }));
 
   ///need to be fixed, this logic
   allSetItems.forEach(item => { // set same to folder to distinct from iconName
@@ -1663,6 +1668,14 @@ function handleShow(name) {
         handleDoubleClickiframe('Fortune', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
         handleShow('Internet');
         }
+        if(lowerCaseName === 'dos') {
+        handleDoubleClickiframe('Dos', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
+        handleShow('Internet');
+        }
+        if(lowerCaseName === 'coderun') {
+        handleDoubleClickiframe('CodeRun', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
+        handleShow('Internet');
+        }
         if(lowerCaseName === 'pixelpic') {
         handleDoubleClickiframe('PixelPic', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
         handleShow('Internet');
@@ -1686,7 +1699,7 @@ function handleShow(name) {
   if(tap.includes(name)) return;
   setStartActive(false);
 
-  const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Bitcoin', 'PixelPic','IE'];
+  const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Dos', 'CodeRun', 'Bitcoin', 'PixelPic','IE'];
   if (notToOpenList.includes(name)) return;
 
   setTap(prevTap => [...prevTap, name]);
@@ -1772,6 +1785,14 @@ function handleShowMobile(name) {
         handleDoubleClickiframe('Fortune', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
         handleShow('Internet');
         }
+        if(lowerCaseName === 'dos') {
+        handleDoubleClickiframe('Dos', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
+        handleShow('Internet');
+        }
+        if(lowerCaseName === 'coderun') {
+        handleDoubleClickiframe('CodeRun', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
+        handleShow('Internet');
+        }
         if(lowerCaseName === 'pixelpic') {
         handleDoubleClickiframe('PixelPic', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
         handleShow('Internet');
@@ -1792,7 +1813,7 @@ function handleShowMobile(name) {
     if(tap.includes(name)) return;
     setStartActive(false)
   
-    const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Bitcoin', 'PixelPic','IE'];
+    const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Dos', 'CodeRun', 'Bitcoin', 'PixelPic','IE'];
     if (notToOpenList.includes(name)) return;
   
     setTap(prevTap => [...prevTap, name]);

@@ -1,0 +1,5 @@
+This folder runs js-dos 8.5.4 (https://github.com/caiiiycuk/js-dos) with the
+DOSBox-based "emulators" package, both licensed under the GNU General Public
+License v2.0. The files here are unmodified copies from the js-dos npm package.
+Source code: https://github.com/caiiiycuk/js-dos and https://github.com/caiiiycuk/emulators
+License text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

@@ -35,6 +35,8 @@ import cat from '../../assets/catpic.png'
 import patch from '../../assets/patch.png'
 import ThreedObject from '../../assets/3dObject.png'
 import Fortune from '../../assets/terminal.png'
+import DosIcon from '../../assets/dos.png'
+import CodeRunIcon from '../../assets/coderun.png'
 import run from '../../assets/run.png'
 import backarrow from '../../assets/backarrow.png'
 import tile from '../../assets/tile.png'
@@ -171,6 +173,12 @@ export function imageMapping (name, type) {
     case "fortune":
       return Fortune;
 
+    case "Dos":
+      return DosIcon;
+
+    case "CodeRun":
+      return CodeRunIcon;
+
     case "Run":
       return run;
 
@@ -286,6 +294,16 @@ export function handleDoubleClickiframe(name, setOpenProjectExpand, setProjectUr
         setBackTrackIe(prev => [...prev, PROJECT_URLS.Fortune]);
     break;
 
+    case 'Dos': 
+        setProjectUrl(PROJECT_URLS.Dos); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.Dos]);
+    break;
+
+    case 'CodeRun': 
+        setProjectUrl(PROJECT_URLS.CodeRun); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.CodeRun]);
+    break;
+
     case 'PixelPic': 
         setProjectUrl(PROJECT_URLS.PixelPic); 
         setBackTrackIe(prev => [...prev, PROJECT_URLS.PixelPic]);
@@ -329,6 +347,16 @@ export function handleDoubleTapiframeMobile(name, lastTapTime, setLastTapTime, s
         setBackTrackIe(prev => [...prev, PROJECT_URLS.Fortune]);
         break;
 
+        case 'Dos': 
+        setProjectUrl(PROJECT_URLS.Dos); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.Dos]);
+        break;
+
+        case 'CodeRun': 
+        setProjectUrl(PROJECT_URLS.CodeRun); 
+        setBackTrackIe(prev => [...prev, PROJECT_URLS.CodeRun]);
+        break;
+
         case 'PixelPic': 
         setProjectUrl(PROJECT_URLS.PixelPic); 
         setBackTrackIe(prev => [...prev, PROJECT_URLS.PixelPic]);
@@ -353,6 +381,8 @@ export function handleDoubleClickEnterLink(name, handleshow) {
     case 'Type': window.open(OWNER.github, '_blank'); break;
     case '3dObject': window.open(RICKROLL_URL, '_blank'); break;
     case 'Fortune': window.open(PROJECT_URLS.Fortune, '_blank'); break;
+    case 'Dos': window.open(PROJECT_URLS.Dos, '_blank'); break;
+    case 'CodeRun': window.open(PROJECT_URLS.CodeRun, '_blank'); break;
     case 'Github': 
       handleshow('Github'); 
       break;
@@ -372,6 +402,8 @@ if (now - lastTapTime < 300) {
     case 'Github': window.open(OWNER.github, '_blank'); break;
     case '3dObject': window.open(RICKROLL_URL, '_blank'); break;
     case 'Fortune': window.open(PROJECT_URLS.Fortune, '_blank'); break;
+    case 'Dos': window.open(PROJECT_URLS.Dos, '_blank'); break;
+    case 'CodeRun': window.open(PROJECT_URLS.CodeRun, '_blank'); break;
     default: break; 
   }
 }

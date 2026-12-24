@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOS Prompt</title>
+<link rel="stylesheet" href="js-dos.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #dos { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="dos"></div>
+<script src="js-dos.js"></script>
+<script>
+  const base = location.pathname.replace(/[^/]*$/, '');
+  Dos(document.getElementById('dos'), {
+    url: base + 'c.jsdos',
+    pathPrefix: base + 'emulators/',
+    backend: 'dosbox',
+    autoStart: true,
+    kiosk: true,
+    noCloud: true,
+    noNetworking: true,
+    theme: 'dark',
+  });
+</script>
+</body>
+</html>

@@ -12,6 +12,8 @@ import refresh from '../assets/ie_refresh.png'
 import stop from '../assets/ie_stop.png'
 import downArrow from '../assets/arrow-down.png'
 import terminalIcon from '../assets/terminal.png'
+import dosIcon from '../assets/dos.png'
+import codeRunIcon from '../assets/coderun.png'
 
 
 function OpenProject() {
@@ -39,7 +41,8 @@ function OpenProject() {
     deleteTap,
 
    } = useContext(UseContext);
-  const isTerminal = projectUrl === PROJECT_URLS.Fortune;
+  const appIcons = { [PROJECT_URLS.Fortune]: terminalIcon, [PROJECT_URLS.Dos]: dosIcon, [PROJECT_URLS.CodeRun]: codeRunIcon };
+  const isTerminal = Boolean(appIcons[projectUrl]);
 
 
 
@@ -114,6 +117,12 @@ function OpenProject() {
     case 'Fortune': 
         return PROJECT_URLS.Fortune;
 
+    case 'Dos': 
+        return PROJECT_URLS.Dos;
+
+    case 'CodeRun': 
+        return PROJECT_URLS.CodeRun;
+
 
     case 'PixelPic': 
         return PROJECT_URLS.PixelPic; 
@@ -152,7 +161,7 @@ function OpenProject() {
              style={{ background: openProjectExpand.focusItem? themeDragBar : '#757579'}}
           >
             <div className="folder_barname">
-              <img src={isTerminal ? terminalIcon : ie} alt="" style={{ width: '20px'}} />
+              <img src={isTerminal ? appIcons[projectUrl] : ie} alt="" style={{ width: '20px'}} />
                 <span>
                     {projectname() === 'Www' ? 'Google' : projectname()}
                 </span>
