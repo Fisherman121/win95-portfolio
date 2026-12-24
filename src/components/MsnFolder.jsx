@@ -302,11 +302,6 @@ useEffect(() => {
               <img src={nudge} alt="" />
             </div>
             <span>Username: {userNameValue ? userNameValue : 'Anonymous'}</span>
-            <div className={`activate_bot ${chatBotActive ? 'active' : ''}`}
-              onClick={() => setChatBotActive(!chatBotActive)}
-            >
-              <span>{chatBotActive? 'Bot Online' : 'Bot Offline' }</span>
-            </div>     
           </div>
           <div className="chat_to_div">
             <span>
@@ -332,7 +327,7 @@ useEffect(() => {
             )}
             {chatData.length === 0 &&  (
               <span style={{ position: 'relative', fontSize: '13px' }}>
-                LOADING.......
+                {initialLoading && websocketConnection ? 'No messages yet. Say hi!' : 'LOADING.......'}
               </span>
             )}
             <div ref={topOfMessagesRef} /> {/* Ref to track the top of the chat container */}

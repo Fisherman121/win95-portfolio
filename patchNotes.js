@@ -5,7 +5,7 @@ const patchNotes = [
     "notes": [
       "My details in About",
       "Project folder now holds App Review Insights, PR Bot, Monaco-Biscuit and Garbage Detection",
-      "Mail, MSN chat and News run on my own settings (off until set up)",
+      "MSN chat runs on my own small server, and Mail comes to my inbox",
       "Never Gonna Give You Up plays from the official video",
       "Resume coming soon",
       "Original design and code by Yute, used under the MIT License"
