@@ -1,7 +1,7 @@
 import UseContext from '../Context'
 import { EMAILJS, EMAIL_ENABLED, OWNER } from '../config';
 import emailjs from '@emailjs/browser';
-import { useContext, useRef } from "react";
+import { useContext, useRef, useState } from "react";
 import Draggable from 'react-draggable'
 import { motion } from 'framer-motion';
 import Mail from '../assets/mail.png'
@@ -30,6 +30,7 @@ function MailFolder() {
 // ---------------------- EMAIL JS ---------------------------------------
 
 const form = useRef();
+const [mailStatus, setMailStatus] = useState('');
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -40,6 +41,7 @@ const form = useRef();
     }
 
     form.current.elements.time.value = new Date().toLocaleString();
+    setMailStatus('Sending...');
 
     emailjs
       .sendForm(EMAILJS.serviceId, EMAILJS.templateId, form.current, {
@@ -48,11 +50,13 @@ const form = useRef();
       .then(
         () => {
           clippyThanksYouFunction()
+          setMailStatus('Sent. Thanks for your message!');
           alert('Thank you for your interest, will contact you back shortly!')
           form.current.reset();
         },
         (error) => {
           console.log('FAILED...', error?.text || error);
+          setMailStatus(`Not sent (${error?.status || ''} ${error?.text || 'unknown error'})`);
           alert(`Sorry, the message didn't send (${error?.text || 'unknown error'}). You can find me on GitHub: ${OWNER.github}`)
         },
       );
@@ -206,6 +210,7 @@ const form = useRef();
                 </div>
               </div>
               <textarea name="message" required placeholder='Enter your message here...'/>
+              {mailStatus && <p className="mail_status" style={{fontSize: '12px', margin: '2px 4px'}}>{mailStatus}</p>}
             </form>
           </div>
         </div>
