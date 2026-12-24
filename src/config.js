@@ -12,7 +12,7 @@ const env = import.meta.env;
 // VITE_EMAILJS_PUBLIC_KEY repo variable at build time (GitHub > Settings > Secrets and variables > Actions > Variables).
 export const EMAILJS = {
   serviceId: env.VITE_EMAILJS_SERVICE_ID || 'service_xs5m2ve',
-  templateId: env.VITE_EMAILJS_TEMPLATE_ID || 'template_ciotqtt',
+  templateId: env.VITE_EMAILJS_TEMPLATE_ID || 'template_qkusczy',
   publicKey: env.VITE_EMAILJS_PUBLIC_KEY || '',
 };
 export const EMAIL_ENABLED = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
