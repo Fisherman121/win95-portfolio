@@ -21,7 +21,7 @@ import chat from '../assets/chat.gif';
 import settings from '../assets/settings.png';
 import fortune from '../assets/terminal.png';
 import pudgy from '../assets/pudgy.gif';
-import cube from '../assets/cube.gif';
+import cube from '../assets/3dObject.png';
 import agent from '../assets/bot.gif';
 import music from '../assets/win_tile.png';
 import random from '../assets/random.png';

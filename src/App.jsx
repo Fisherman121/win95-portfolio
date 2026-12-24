@@ -342,6 +342,9 @@ function App() {
     const newApps = ['Fortune', 'Dos', 'CodeRun'];
     const missing = iconInfo.filter(i => newApps.includes(i.name) && !desktopIcon.find(d => d.name === i.name));
     if (missing.length) setDesktopIcon(prev => [...prev, ...missing]);
+    // refresh renamed labels on desktops saved before the rename
+    const renamed = iconInfo.filter(i => ['3dObject'].includes(i.name));
+    setDesktopIcon(prev => prev.map(d => { const r = renamed.find(i => i.name === d.name); return r ? { ...d, pic: r.pic, label: r.label, description: r.description } : d; }));
   },[])
 
 

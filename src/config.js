@@ -42,7 +42,7 @@ export const PROJECT_LABELS = {
   Note: 'PR Bot',
   AiAgent: 'Monaco-Biscuit',
   PixelPic: 'Garbage Detection',
-  '3dObject': 'Never Gonna Give You Up',
+  '3dObject': 'Free Robux',
   Fortune: 'Terminal',
   Dos: 'DOS Prompt',
   CodeRun: 'Code Runner',

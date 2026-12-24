@@ -377,15 +377,15 @@
   },
   {
     "name": "3dObject",
-    "pic": "Winamp",
+    "pic": "3dObject",
     "folderId": "Desktop",
     "size": 1000,
     "type": ".exe",
     "x": 36,
     "y": 36,
     "category": "Games",
-    "description": "Plays the official Never Gonna Give You Up video.",
-    "label": "Never Gonna Give You Up"
+    "description": "Claim your free Robux. Limited time only.",
+    "label": "Free Robux"
   },
   {
     "name": "Fortune",
