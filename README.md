@@ -4,6 +4,12 @@ My portfolio as a Windows 95 desktop: About, Resume, Projects, Mail, MSN chat, M
 
 Based on [wins95Portfolio](https://github.com/Yuteoctober/wins95Portfolio) by Yute, used under the MIT License (see `LICENSE`). Credit for the original design and code goes to him.
 
+## Music credit
+
+"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
 ## Run it
 
 ```bash

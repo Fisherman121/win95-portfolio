@@ -2,6 +2,7 @@ import { useEffect, useRef, useContext, useState } from 'react';
 import UseContext from '../Context'
 import Webamp from 'webamp';
 import mp3 from '../assets/desktop-tune.mp3';
+import monkeysMp3 from '../assets/monkeys-spinning-monkeys.mp3';
 
 const WebampPlayer = () => {
 
@@ -25,6 +26,13 @@ const WebampPlayer = () => {
             if (Webamp.browserIsSupported()) {
                 const options = {
                     initialTracks: [{
+                        metaData: {
+                            artist: "Kevin MacLeod (incompetech.com), CC BY 4.0",
+                            title: "Monkeys Spinning Monkeys"
+                        },
+                        url: monkeysMp3,
+                        duration: 125
+                    }, {
                         metaData: {
                             artist: "8-bit",
                             title: "Desktop Tune"
