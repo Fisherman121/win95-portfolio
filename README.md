@@ -52,7 +52,7 @@ npm test         # starts the server and checks it
 npm start        # PORT=8080 by default
 ```
 
-Messages are kept in memory (last 200). Set `HISTORY_FILE` to keep them in a file, and `ALLOWED_ORIGIN` to your site's address.
+Messages are kept in memory (last 200). To keep them across restarts, set `DATABASE_URL` to a Postgres connection string (a free [Neon](https://neon.com) database works); the server creates its `chat_messages` table by itself. Set `ALLOWED_ORIGIN` to your site's address.
 
 ### Hosting the chat server on Render
 

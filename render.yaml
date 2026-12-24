@@ -11,3 +11,5 @@ services:
     envVars:
       - key: ALLOWED_ORIGIN
         value: https://fisherman121.github.io
+      - key: DATABASE_URL
+        sync: false

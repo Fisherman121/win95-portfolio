@@ -3,10 +3,13 @@
 //        GET /chat/getchat/   -> { chat: [...] } recent messages
 // WebSocket (same host): sends { key } on connect and { count } when people join or leave,
 // relays { ring: true } nudges, and stores and broadcasts { name, chat, date } messages.
+// Storage: set DATABASE_URL (any Postgres, e.g. a free Neon database) to keep messages
+// across restarts. Without it, messages live in memory (and HISTORY_FILE if set).
 import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { WebSocketServer } from 'ws';
+import pg from 'pg';
 
 const PORT = Number(process.env.PORT || 8080);
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
@@ -22,6 +25,44 @@ if (HISTORY_FILE && fs.existsSync(HISTORY_FILE)) {
 function saveHistory() {
   if (!HISTORY_FILE) return;
   fs.writeFile(HISTORY_FILE, JSON.stringify(history), () => {});
+}
+
+// Optional Postgres storage.
+const DATABASE_URL = process.env.DATABASE_URL || '';
+const KEEP_IN_DB = Number(process.env.KEEP_IN_DB || 2000);
+let db = null;
+async function initDb() {
+  if (!DATABASE_URL) return;
+  const needsSsl = !/localhost|127\.0\.0\.1|sslmode=disable/.test(DATABASE_URL);
+  db = new pg.Pool({ connectionString: DATABASE_URL, max: 3, ssl: needsSsl ? { rejectUnauthorized: false } : false });
+  db.on('error', (e) => console.error('db pool error:', e.message));
+  try {
+    await db.query(`CREATE TABLE IF NOT EXISTS chat_messages (
+      id BIGSERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      chat TEXT NOT NULL,
+      date TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`);
+    const { rows } = await db.query(
+      'SELECT name, chat, date FROM chat_messages ORDER BY id DESC LIMIT $1', [MAX_HISTORY]);
+    history = rows.reverse().map((r) => ({ name: r.name, chat: r.chat, date: new Date(r.date).toISOString() }));
+    console.log(`db ready, loaded ${history.length} messages`);
+  } catch (e) {
+    console.error('db init failed, using memory only:', e.message);
+    db = null;
+  }
+}
+let inserts = 0;
+async function storeMessage(entry) {
+  if (!db) return;
+  try {
+    await db.query('INSERT INTO chat_messages (name, chat, date) VALUES ($1, $2, $3)', [entry.name, entry.chat, entry.date]);
+    if (++inserts % 100 === 0) {
+      await db.query('DELETE FROM chat_messages WHERE id <= (SELECT max(id) FROM chat_messages) - $1', [KEEP_IN_DB]);
+    }
+  } catch (e) {
+    console.error('db insert failed:', e.message);
+  }
 }
 
 function headers(extra = {}) {
@@ -89,10 +130,12 @@ wss.on('connection', (ws) => {
     history.push(entry);
     if (history.length > MAX_HISTORY) history = history.slice(-MAX_HISTORY);
     saveHistory();
+    storeMessage(entry);
     broadcast(entry);
   });
 
   ws.on('close', sendCount);
 });
 
+await initDb();
 server.listen(PORT, () => console.log(`chat server on :${PORT}`));
