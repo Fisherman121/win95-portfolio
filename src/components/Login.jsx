@@ -17,6 +17,7 @@ function Login() {
         e.preventDefault()
 
         if(username === 'admin' && password === '1234'){
+            sessionStorage.setItem('loggedIn', '1')
             setLogin(false)
         }
         return;

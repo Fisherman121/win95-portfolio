@@ -39,6 +39,7 @@ function Shutdown() {
         }
 
         if (selectedOption === "option3") {
+            sessionStorage.removeItem('loggedIn')
             setLogin(true)
             setShutdownWindow(false)
         }
