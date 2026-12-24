@@ -55,8 +55,6 @@ function MyBioFolder() {
         <br />
         <span>B.Tech CSE, MIT Aurangabad</span>
         <br />
-        <span>CGPA 9.02</span>
-        <br />
         <br />
         <strong>Location: </strong>
         <br />
@@ -70,8 +68,7 @@ function MyBioFolder() {
 
   const hobbyText = ( // don't have to use DangerousHTML
     <>
-        I do competitive programming (peak 2179 on Codeforces)
-        and have won 8 hackathons. I was technical lead on my
+        I do competitive programming and have won 8 hackathons. I was technical lead on my
         college's Student Council. Away from the keyboard I play
         chess, and took 2nd place in a FIDE-rated tournament
         held by Chessgurukul.
