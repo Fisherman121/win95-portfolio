@@ -11,6 +11,7 @@ import home from '../assets/ie_home.png'
 import refresh from '../assets/ie_refresh.png'
 import stop from '../assets/ie_stop.png'
 import downArrow from '../assets/arrow-down.png'
+import terminalIcon from '../assets/terminal.png'
 
 
 function OpenProject() {
@@ -38,6 +39,8 @@ function OpenProject() {
     deleteTap,
 
    } = useContext(UseContext);
+  const isTerminal = projectUrl === PROJECT_URLS.Fortune;
+
 
 
 
@@ -149,7 +152,7 @@ function OpenProject() {
              style={{ background: openProjectExpand.focusItem? themeDragBar : '#757579'}}
           >
             <div className="folder_barname">
-              <img src={ie} alt="ie" style={{ width: '20px'}} />
+              <img src={isTerminal ? terminalIcon : ie} alt="" style={{ width: '20px'}} />
                 <span>
                     {projectname() === 'Www' ? 'Google' : projectname()}
                 </span>
@@ -197,6 +200,7 @@ function OpenProject() {
             </div>
           </div>
 
+          {!isTerminal && (<>
           <div className="file_edit_container">
               <p>File<span style={{left: '-23px'}}>_</span></p>
               <p>Edit<span style={{left: '-24px'}}>_</span></p>
@@ -271,9 +275,12 @@ function OpenProject() {
               </div>
             )}
           </div>
+          </>)}
           <div className="openproject_content"
             onClick={() => iconFocusIcon('Internet')}
-            style={openProjectExpand.expand ? 
+            style={isTerminal
+              ? { height: 'calc(100% - 50px)', background: 'black' }
+              : openProjectExpand.expand ? 
               { height: 'calc(100svh - 175px)'} 
               : 
               {}
@@ -293,11 +300,13 @@ function OpenProject() {
         )}
         
           </div>
+          {!isTerminal && (
           <div className='ifram_text_container'>
             <p>
                 If page does not load, please click <a href={projectUrl.length < 1 ? '#' : projectUrl} target="_blank" rel="noopener noreferrer">here</a> to view directly.
             </p>
           </div>
+          )}
         </div>
       </Draggable>
     </>

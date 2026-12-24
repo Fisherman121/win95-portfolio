@@ -396,7 +396,7 @@
     "x": 43,
     "y": 43,
     "category": "Productivity",
-    "description": "A command-line terminal in the browser, based on Noel Friedrich's open-source terminal (MIT).",
+    "description": "A command-line terminal with tools and games.",
     "label": "Terminal"
   }
 ]

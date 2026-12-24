@@ -16,7 +16,7 @@ terminal.addCommand("flaci-to-turing", async function(args) {
             throw new Error("Not a Turing Machine")
 
         write(`// ${name} converted from flaci.com`)
-        write(`// Converter by noel-friedrich.de\n`)
+        write(`// Converted with the terminal\n`)
 
         const automaton = json.automaton
 

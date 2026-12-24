@@ -1,56 +1,22 @@
 terminal.addCommand("helloworld", async function() {
-    const printLinks = links => {
-        for (const {name, url} of links) {
-            terminal.printLink(name, url, undefined, false)
-            terminal.print(" ")
-        }
-        terminal.print(" ")
-    }
-
     const welcomeLineFuncs = [
-        () => terminal.print("██    ██ ██ ██████  ███████ ███    ██ "),  
-        () => terminal.print("██    ██ ██ ██   ██ ██      ████   ██ "),  
-        () => terminal.print("██    ██ ██ ██████  █████   ██ ██  ██ "),  
-        () => terminal.print(" ██  ██  ██ ██   ██ ██      ██  ██ ██ "),  
-        () => terminal.print("  ████   ██ ██   ██ ███████ ██   ████ "),
-        () => terminal.print("Welcome to my homepage. It's also a very interactive terminal.  "),
-        () => terminal.print(`Enter commands to navigate over ${Object.keys(terminal.allCommands).length - 1} unique tools and features.  `),
+        () => terminal.print("████████ ███████ ██████  ███    ███                             "),
+        () => terminal.print("   ██    ██      ██   ██ ████  ████                             "),
+        () => terminal.print("   ██    █████   ██████  ██ ████ ██                             "),
+        () => terminal.print("   ██    ██      ██   ██ ██  ██  ██                             "),
+        () => terminal.print("   ██    ███████ ██   ██ ██      ██                             "),
+        () => terminal.print("                                                                "),
+        () => terminal.print(`A command line with ${Object.keys(terminal.allCommands).length - 1} tools and games.`.padEnd(64)),
         () => {
-            terminal.print("Start your adventure using the ")
+            terminal.print("Type ")
             terminal.printCommand("help", "help", undefined, false)
-            terminal.print(" command. Have lots of fun!  ")
+            terminal.print(" to see what you can do.".padEnd(55))
         },
         () => terminal.print("                                                                "),
-
-        // --------------------------------------------------------------
-        // Instagram GitHub Perli Library AntiCookieBox Stray GUI YouTube
-        // Partycolo HR-Codes 3d Turtlo Coville Compli Spion Lettre Presi
-
-        () => printLinks([
-                {name: "Instagram", url: "https://instagram.com/viren.bahure/"},
-                {name: "GitHub", url: "https://github.com/noel-friedrich/terminal"},
-                {name: "Perli", url: "https://noel-friedrich.de/perli"},
-                {name: "Library", url: "https://noel-friedrich.de/lol"},
-                {name: "AntiCookieBox", url: "https://noel-friedrich.de/anticookiebox"},
-                {name: "Stray", url: "https://noel-friedrich.de/stray"},
-                {name: "GUI", url: "/win95-portfolio/terminal/gui"},
-                {name: "YouTube", url: "https://www.youtube.com/@viren.bahure"}
-        ]),
-        () => printLinks([
-            {name: "Partycolo", url: "https://noel-friedrich.de/partycolo"},
-            {name: "HR-Codes", url: "https://noel-friedrich.de/hr-code"},
-            {name: "3d", url: "https://noel-friedrich.de/3d"},
-            {name: "Turtlo", url: "https://noel-friedrich.de/turtlo"},
-            {name: "Coville", url: "https://noel-friedrich.de/coville"},
-            {name: "Compli", url: "https://play.google.com/store/apps/details?id=de.virenbahure.compli"},
-            {name: "Spion", url: "https://noel-friedrich.de/spion"},
-            {name: "Lettre", url: "https://noel-friedrich.de/lettre"},
-            {name: "Presi", url: "https://noel-friedrich.de/presi"}
-        ])
     ]
 
     let size = {
-        x: welcomeLineFuncs.length * 2,
+        x: 0,
         y: welcomeLineFuncs.length
     }
 
@@ -62,7 +28,7 @@ terminal.addCommand("helloworld", async function() {
             let x = (j / size.x - 0.5) * 2
             let y = (i / size.y - 0.5) * 2
             if (x*x + y*y > 1) {
-                terminal.print(" ")
+                terminal.print("                                                                ")
             } else {
                 let angle = Math.atan2(y, x) / Math.PI * 180
                 let hue = Math.round(angle)

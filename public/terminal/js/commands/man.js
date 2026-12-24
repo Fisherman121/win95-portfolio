@@ -9,7 +9,6 @@ terminal.addCommand("man", async function(args) {
 
     let infoTableData = [
         ["name", command.name],
-        ["author", command.author],
         ["description", command.description],
         ["is a game", command.info.isGame ? "yes" : "no"],
         ["is secret", command.info.isSecret ? "yes" : "no"]

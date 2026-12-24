@@ -1,6 +1,6 @@
 terminal.addCommand("href", function(args) {
     function href(url) {
-        if (!url.includes(".")) url = `noel-friedrich.de/${url}`
+        if (!url.includes(".")) url = `${url}.com`
         if (!url.startsWith("http")) url = "https://" + url
         terminal.window.open(url, "_blank").focus()
     }

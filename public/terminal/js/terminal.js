@@ -1661,7 +1661,7 @@ class Command {
         this.helpFunc = info.helpFunc ?? null
         this.description = info.description ?? ""
         this.defaultValues = info.defaultValues ?? info.standardVals ?? {}
-        this.author = info.author ?? "noel friedrich" // all rights reserved
+        this.author = info.author ?? ""
         this.windowScope = null
     }
 

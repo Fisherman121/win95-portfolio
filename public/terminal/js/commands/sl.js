@@ -3,35 +3,35 @@ terminal.addCommand("sl", async function(args) {
     FRAME  = "     ooOOOO\n"
     FRAME += "    oo      _____\n"
     FRAME += "   _I__n_n__||_|| ________\n"
-    FRAME += " >(_________|_7_|-|_viren_|\n"
+    FRAME += " >(_________|_7_|-|_______|\n"
     FRAME += "  /o ()()-()() o   oo  oo"
     FRAMES.push(FRAME)
 
     FRAME =  "     oo OO OO\n"
     FRAME += "    oo      _____\n"
     FRAME += "   _I__n_n__||_|| ________\n"
-    FRAME += " >(_________|_7_|-|_viren_|\n"
+    FRAME += " >(_________|_7_|-|_______|\n"
     FRAME += "  /o ()-()()() o   oo  oo"
     FRAMES.push(FRAME)
 
     FRAME =  "     oo O O O O\n"
     FRAME += "    oo      _____\n"
     FRAME += "   _I__n_n__||_|| ________\n"
-    FRAME += " >(_________|_7_|-|_viren_|\n"
+    FRAME += " >(_________|_7_|-|_______|\n"
     FRAME += "  /o ()()-()() o   oo  oo"
     FRAMES.push(FRAME)
 
     FRAME =  "      o o o  OO O O\n"
     FRAME += "    o       _____\n"
     FRAME += "   _I__n_n__||_|| ________\n"
-    FRAME += " >(_________|_7_|-|_viren_|\n"
+    FRAME += " >(_________|_7_|-|_______|\n"
     FRAME += "  /o ()()()-() o   oo  oo"
     FRAMES.push(FRAME)
 
     FRAME =  "     ooOOOO  o  O \n"
     FRAME += "    oo      _____\n"
     FRAME += "   _I__n_n__||_|| ________\n"
-    FRAME += " >(_________|_7_|-|_viren_|\n"
+    FRAME += " >(_________|_7_|-|_______|\n"
     FRAME += "  /o ()()-()() o   oo  oo"
     FRAMES.push(FRAME)
     

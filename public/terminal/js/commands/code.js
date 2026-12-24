@@ -77,7 +77,6 @@ X     \`-.....-------./ /
      (_/ (_/      ((_/`
 
 terminal.addCommand("code", async function(args) {
-    // https://github.com/noel-friedrich/terminal/issues/6
     if (args.command == "cat") {
         terminal.printEasterEgg("Cat-Egg")
         return terminal.printLine(cat)

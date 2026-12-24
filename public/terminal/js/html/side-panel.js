@@ -116,8 +116,6 @@ function addButtons(buttonList) {
 }
 
 addButtons([
-    { text: "About Me", command: "cat root/about.txt" },
-    { text: "Contact Form", command: "contact" },
     { text: "Open Help Menu", command: "help" },
     { text: "List all Commands", command: "lscmds" },
     { text: "Play Minigolf", command: "minigolf" },
@@ -130,12 +128,10 @@ addButtons([
     { text: "Easter Eggs", command: "easter-eggs" },
     { text: "Play Lunar Lander", command: "lunar-lander" },
     { text: "Play Asteroids", command: "asteroids" },
-    { text: "Play a Sodoku ", command: "sodoku play" },
+    { text: "Play a Sudoku", command: "sodoku play" },
 ])
 
-if (terminal.data.sidepanel) {
-    togglePanel()
-}
+// starts closed; press ">" to open
 
 putLegalLinksInOrder(true)
 

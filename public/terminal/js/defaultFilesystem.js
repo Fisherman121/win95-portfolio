@@ -1,17 +1,7 @@
-const about_txt_content = `<viren-bahure>
+const about_txt_content = `Welcome to the terminal.
 
-    \\O_   This is me, viren bahure.
- ,/\\/     I am a student still learning.
-   /      I also really love rainy weather.
-   \\      And command line interfaces.
-   \`      (because i like to feel cool)
-
-          This terminal is based on Noel Friedrich's
-          open-source terminal (MIT License).
-
-</viren-bahure>`
-
-const contact_txt = `GitHub: https://github.com/Fisherman121`
+Type "help" to see the most useful commands,
+or "lscmds" to list every command.`
 
 let passwords_json = `{
     "google.com": "FAKE_PASSWORD",
@@ -40,7 +30,5 @@ terminal.fileSystem.root = new DirectoryFile([
         new DirectoryFile([
             new PlainTextFile(passwords_json).setName("passwords.json")
         ]).setName("secret"),
-        new PlainTextFile(contact_txt).setName("email.txt"),
-    ]).setName("viren"),
-    new PlainTextFile("https://github.com/noel-friedrich/").setName("github.url"),
+    ]).setName("user"),
 ])

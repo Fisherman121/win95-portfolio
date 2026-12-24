@@ -7,7 +7,7 @@ const patchNotes = [
       "Project folder now holds App Review Insights, PR Bot, Monaco-Biscuit and Garbage Detection",
       "MSN chat runs on my own small server, and Mail comes to my inbox",
       "Never Gonna Give You Up plays from the official video",
-      "Terminal: my command-line terminal, based on Noel Friedrich's open-source terminal (MIT)",
+      "Added a Terminal window with tools and games",
       "Winamp plays Monkeys Spinning Monkeys by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
       "Resume coming soon",
       "Original design and code by Yute, used under the MIT License"
