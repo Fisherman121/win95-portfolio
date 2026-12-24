@@ -12,7 +12,7 @@ terminal.addCommand("set", async function(args) {
     await CliApi.set(args.key, args.value)
     terminal.printLine("Success", Color.LIGHT_GREEN)
 }, {
-    description: "set a value on the server",
+    description: "save a value in this browser",
     args: {
         key: "the key to set the value of",
         value: "the value to set"

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw</title><link rel="stylesheet" href="../common.css"><style>body{background:#fff}.c{width:18px;height:18px;border:1px solid #555;padding:0}.c.on{outline:2px solid #fff}</style></head><body>
+<div class="bar" id="bar" style="background:#111;padding:4px;margin:-6px -6px 0;left:6px;right:6px">
+<span id="colors"></span><label class="hint">size</label><input id="size" type="range" min="1" max="60" value="6">
+<button id="eraser">Eraser</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="save">Save PNG</button></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+const COLORS=['#000','#fff','#e33','#f90','#fd0','#3b3','#29f','#83f','#f6c','#852']
+let color='#000', erase=false, last=null, undo=[]
+const box=document.getElementById('colors')
+COLORS.forEach(c=>{const b=document.createElement('button');b.className='c'+(c===color?' on':'');b.style.background=c;b.onclick=()=>{color=c;erase=false;[...box.children].forEach(x=>x.classList.toggle('on',x===b))};box.appendChild(b)})
+function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,App.w,App.h)} blank()
+App.onResize=()=>{blank()}
+function snap(){undo.push(ctx.getImageData(0,0,cv.width,cv.height)); if(undo.length>30)undo.shift()}
+cv.addEventListener('pointerdown',e=>{snap();last=App.pos(e,cv);dot(last)})
+cv.addEventListener('pointermove',e=>{if(!last)return;const p=App.pos(e,cv);ctx.strokeStyle=erase?'#fff':color;ctx.lineWidth=+size.value;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p})
+addEventListener('pointerup',()=>last=null)
+function dot(p){ctx.fillStyle=erase?'#fff':color;ctx.beginPath();ctx.arc(p.x,p.y,size.value/2,0,7);ctx.fill()}
+const size=document.getElementById('size')
+document.getElementById('eraser').onclick=()=>erase=!erase
+document.getElementById('undo').onclick=()=>{const s=undo.pop(); if(s)ctx.putImageData(s,0,0)}
+document.getElementById('clear').onclick=()=>{snap();blank()}
+document.getElementById('save').onclick=()=>{const a=document.createElement('a');a.download='drawing.png';a.href=cv.toDataURL('image/png');a.click()}
+</script></body></html>

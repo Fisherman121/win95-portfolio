@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particles</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><span class="hint" id="info"></span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=cv.getContext('2d')
+let N=Math.max(1000,Math.min(App.num('p',100000),2000000)), W,H,img,buf,P
+const pointer={x:-1,y:-1,down:false}
+function setup(){ W=cv.width=cv.clientWidth; H=cv.height=cv.clientHeight; img=ctx.createImageData(W,H); buf=new Uint32Array(img.data.buffer)
+  if(!P){ P=new Float32Array(N*4); for(let i=0;i<N;i++){P[i*4]=Math.random()*W;P[i*4+1]=Math.random()*H} } }
+addEventListener('resize',setup); setup()
+cv.addEventListener('pointerdown',e=>{pointer.down=true;move(e)}); cv.addEventListener('pointermove',move); addEventListener('pointerup',()=>pointer.down=false)
+function move(e){const r=cv.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top}
+document.getElementById('info').textContent=N.toLocaleString()+' particles. Hold the mouse down to pull them, let go to let them drift.'
+App.loop(()=>{
+  buf.fill(0xff000000)
+  const px=pointer.x,py=pointer.y,pull=pointer.down
+  for(let i=0;i<N;i++){ const o=i*4; let x=P[o],y=P[o+1],vx=P[o+2],vy=P[o+3]
+    if(pull){ const dx=px-x,dy=py-y,d=dx*dx+dy*dy+50, f=40/Math.sqrt(d); vx+=dx*f/40; vy+=dy*f/40 }
+    vx*=0.985; vy*=0.985; x+=vx; y+=vy
+    if(x<0){x=0;vx=-vx} if(x>=W){x=W-1;vx=-vx} if(y<0){y=0;vy=-vy} if(y>=H){y=H-1;vy=-vy}
+    P[o]=x;P[o+1]=y;P[o+2]=vx;P[o+3]=vy
+    const s=Math.min(255,Math.hypot(vx,vy)*40)|0
+    buf[(y|0)*W+(x|0)]=0xff000000|(255<<16)|((120+s/2)<<8)|(80+s*0.6|0) }
+  ctx.putImageData(img,0,0)
+})
+</script></body></html>

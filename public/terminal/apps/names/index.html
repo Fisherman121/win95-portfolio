@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name generator</title><link rel="stylesheet" href="../common.css"><style>#out{font-size:22px;color:#fff;line-height:1.7}</style></head><body>
+<div class="center"><div>Made-up names, built letter by letter from patterns in real ones.</div>
+<div><select id="style"><option value="en">English-like</option><option value="in">Indian-like</option><option value="fan">Fantasy</option></select>
+<button id="go">Generate</button><button id="copy">Copy</button></div><div id="out"></div></div>
+<script>
+const LISTS={
+ en:'oliver amelia harry isla jack ava george emily noah sophia charlie grace jacob lily thomas freya oscar ella william mia james poppy henry evie leo alice archie florence joshua chloe freddie daisy alfie ruby ethan rosie edward matilda samuel phoebe max lucy daniel harriet theo millie arthur imogen lucas sienna logan sophie',
+ in:'aarav ananya vihaan diya arjun saanvi vivaan aadhya aditya kiara reyansh anika krishna myra ishaan navya shaurya pari atharv riya kabir ira advik avni rohan meera dhruv tara yash isha om kavya rudra prisha veer siya ayaan aarohi parth tanvi neel nisha arnav pooja viren sneha harsh shreya',
+ fan:'aldric brynn caelum daria elowen faelan galen hesper ilyra jorah kaelith lorien maelis nerys orin perrin quillon rhiannon sylas thalia ulric vesper wynne xandor yseult zephyr arwen briar corwin drystan eryndor fenris gwyndolin halvard isolde jaskier'}
+function model(words,k=2){ const m={}; for(const w of words){ const s='^'.repeat(k)+w+'$'; for(let i=0;i+k<s.length;i++){ const key=s.slice(i,i+k); (m[key]=m[key]||[]).push(s[i+k]) } } return m }
+function gen(style){ const words=LISTS[style].split(' '), m=model(words)
+  for(let tries=0;tries<200;tries++){ let s='^^', out=''; while(out.length<12){ const c=m[s.slice(-2)]; if(!c)break; const ch=c[Math.random()*c.length|0]; if(ch==='$')break; out+=ch; s+=ch }
+    if(out.length>=3&&out.length<=10&&!words.includes(out)) return out[0].toUpperCase()+out.slice(1) } return '?' }
+function go(){ const st=document.getElementById('style').value; document.getElementById('out').innerHTML=Array.from({length:8},()=>gen(st)).join('<br>') }
+document.getElementById('go').onclick=go; document.getElementById('style').onchange=go
+document.getElementById('copy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').innerText)
+go()
+</script></body></html>

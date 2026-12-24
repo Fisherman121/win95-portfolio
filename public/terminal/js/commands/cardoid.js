@@ -1,8 +1,8 @@
 terminal.addCommand("cardoid", async function(args) {
     await terminal.modules.load("window", terminal)
     let terminalWindow = terminal.modules.window.make({
-        iframeUrl: terminal.baseUrl + "../cardoid/",
-        name: "Cardoid Generator",
+        iframeUrl: terminal.baseUrl + "apps/cardoid/",
+        name: "Cardioid Generator",
         fullscreen: args.fullscreen
     })
     terminal.onInterrupt(() => {

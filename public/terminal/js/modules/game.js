@@ -428,37 +428,35 @@ class HighscoreApi {
     static tempPassword = null
 	static username = null
 
-    static async req(url, data) {
-        url = terminal.baseUrl + this.baseUrl + url + ".php?"
-        for (let key in data)
-            url += encodeURIComponent(key) + "=" + encodeURIComponent(data[key]) + "&"
-        let response = await fetch(url.slice(0, -1))
-        return await response.text()
+    // Highscores are kept in this browser's local storage (there is no shared server).
+    static load() {
+        try { return JSON.parse(localStorage.getItem("terminal-highscores") || "{}") } catch { return {} }
+    }
+
+    static save(all) {
+        localStorage.setItem("terminal-highscores", JSON.stringify(all))
     }
 
     static async getHighscores(game) {
-        let data = await this.req("get_highscores", {game})
-        try {
-            return JSON.parse(data)
-        } catch (e) {
-            if (e instanceof SyntaxError) {
-                throw new Error("Highscore-Api returned invalid data. Are you hosting the website locally?")
-            } else {
-                throw e
-            }
-        }
+        let list = (this.load()[game] || []).slice()
+        list.sort((a, b) => b.score - a.score)
+        return list
     }
 
     static async addHighscore(game, name, score) {
-        await this.req("upload_highscore", {game, name, score})
+        let all = this.load()
+        let list = all[game] || []
+        list.push({uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            name, score, time: new Date().toISOString().slice(0, 16).replace("T", " ")})
+        list.sort((a, b) => b.score - a.score)
+        all[game] = list.slice(0, 100)
+        this.save(all)
     }
 
     static async removeHighscore(uid) {
-        if (!this.savedPassword) {
-            throw new Error("Permission denied [E2]")
-        }
-
-        await this.req("remove_highscore", {password: this.savedPassword, uid})
+        let all = this.load()
+        for (let game in all) all[game] = all[game].filter(h => h.uid != uid)
+        this.save(all)
     }
     
     static async getUsername() {
@@ -482,9 +480,9 @@ class HighscoreApi {
     }={}) {
         if (ask) {
             try {
-                await terminal.acceptPrompt("[highscores] Do you want to upload your score?", false)
+                await terminal.acceptPrompt("[highscores] Do you want to save your score?", false)
             } catch {
-                terminal.printLine("[highscores] Score not uploaded")
+                terminal.printLine("[highscores] Score not saved")
                 this.tempGame = null
                 return
             }
@@ -524,8 +522,8 @@ class HighscoreApi {
             terminal.printSuccess("You got rank " + rank)
         }
 
-        terminal.printLine("[highscores] The highscore won't be public until approved (to prevent abuse).")
-        terminal.print("You can view the public highscores using ")
+        terminal.printLine("[highscores] Saved in this browser.")
+        terminal.print("You can see your highscores using ")
         terminal.printCommand("highscores " + this.tempGame)
 
         this.tempGame = null
@@ -542,45 +540,14 @@ class HighscoreApi {
     }
 
     static async getUnconfirmedHighscores() {
-        if (!this.savedPassword) {
-            throw new Error("Permission denied")
-        }
-
-        let data = await this.req("get_unconfirmed_highscores", {password: this.savedPassword})
-        return JSON.parse(data)
+        return []
     }
 
-    static async confirmHighscore(uid, value=1) {
-        if (!this.savedPassword) {
-            throw new Error("Permission denied")
-        }
+    static async confirmHighscore(uid, value=1) {}
 
-        await this.req("confirm_highscore",
-            {uid, password: this.savedPassword, value})
-    }
-
-    static async loginAdmin(silent=false) {
-        if (this.tempPassword != null) return
-
-        let password = null
-
-        if (localStorage.getItem("highscore_password") != null) {
-            password = localStorage.getItem("highscore_password")
-        } else {
-            password = await terminal.prompt("Password: ", {password: true})
-        }
-
-        let data = await this.req("admin", {confirm: true, password})
-        if (data === "Confirmed") {
-            if (!silent) {
-                terminal.printSuccess("Logged in as admin")
-            }
-            this.tempPassword = password
-            localStorage.setItem("highscore_password", password)
-        } else {
-            localStorage.removeItem("highscore_password")
-            throw new Error("Permission denied [E1]")
-        }
+    static async loginAdmin({silent=false}={}) {
+        // highscores are local to this browser, so there is nothing to log in to
+        if (!silent) terminal.printSuccess("Highscores are stored in this browser, so you can manage them directly")
     }
 
     static async removeHighscoreProcess() {

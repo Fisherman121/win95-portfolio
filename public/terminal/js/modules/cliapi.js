@@ -1,34 +1,41 @@
+// get/set/push/pull keep their data in this browser's local storage (there is no shared server).
 class CliApi {
-
-    static urlBase = "api/"
 
     static KEY_REGEX = /^[a-zA-Z\_\-][a-zA-Z\_\-0-9\#\~]*$/
 
+    static store(kind) {
+        try { return JSON.parse(localStorage.getItem("terminal-" + kind) || "{}") } catch { return {} }
+    }
+
+    static keep(kind, data) {
+        localStorage.setItem("terminal-" + kind, JSON.stringify(data))
+    }
+
     static async get(name) {
-        let url = `${CliApi.urlBase}get.php?key=${encodeURIComponent(name)}`
-        return await fetch(url).then(response => response.text())
+        let value = this.store("values")[name]
+        return value === undefined ? "" : value
     }
 
     static async set(name, value) {
-        let url = `${CliApi.urlBase}set.php`
-        return await fetch(`${url}?key=${encodeURIComponent(name)}&value=${encodeURIComponent(value)}`)
+        let values = this.store("values")
+        values[name] = String(value)
+        this.keep("values", values)
     }
 
     static async pullFile(name) {
-        let url = `${CliApi.urlBase}pull_file.php?key=${encodeURIComponent(name)}`
-        return await fetch(url).then(response => response.text())
+        let content = this.store("files")[name]
+        return content === undefined ? "undefined" : content
     }
 
     static async pushFile(name, content) {
-        let url = `${CliApi.urlBase}push_file.php`
-        let formData = new FormData()
-        formData.append("file_name", name)
-        formData.append("content", content)
-        let result = await fetch(url, {
-            method: "POST",
-            body: formData
-        }).then(response => response.json())
-        return result
+        let files = this.store("files")
+        files[name] = content
+        try {
+            this.keep("files", files)
+            return {ok: true}
+        } catch (e) {
+            return {ok: false, error: "not enough storage space in this browser"}
+        }
     }
 
 }

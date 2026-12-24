@@ -1,7 +1,7 @@
 terminal.addCommand("perilious-path", async function(args) {
     await terminal.modules.load("window", terminal)
     let terminalWindow = terminal.modules.window.make({
-        iframeUrl: terminal.baseUrl + "../perilious-path/",
+        iframeUrl: terminal.baseUrl + "apps/perilious-path/",
         name: "Perilious Path Game",
         fullscreen: args.f
     })

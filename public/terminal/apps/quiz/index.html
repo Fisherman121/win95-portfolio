@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live quiz</title><link rel="stylesheet" href="../common.css"><style>
+video{position:absolute;left:50%;bottom:8px;width:140px;margin-left:-70px;transform:scaleX(-1);opacity:.6;border:1px solid #444}
+#q{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:20px;color:#fff;padding:0 16px}
+.side{position:absolute;top:90px;bottom:170px;width:45%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #333;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px}
+#L{left:3%}#R{right:3%} .hot{border-color:#fd4;background:#221}
+#bar{position:absolute;left:3%;right:3%;bottom:150px;height:6px;background:#222}#fill{height:100%;width:0;background:#fd4}
+#score{position:absolute;top:6px;left:8px;color:#aaa}</style></head><body>
+<div id="score"></div><div id="q"></div><div class="side" id="L"></div><div class="side" id="R"></div><div id="bar"><div id="fill"></div></div><video muted playsinline></video>
+<div class="center" id="start" style="background:#000;z-index:3"><div style="font-size:18px;color:#fff">Live quiz</div>
+<div>Lean to the left or the right in front of the camera to pick an answer, and hold it until the bar fills.<br>The camera picture stays on your device.</div>
+<div><button id="cam">Play with camera</button> <button id="mouse">Play by clicking</button></div><div id="err" style="color:#f66"></div></div>
+<script src="../camera.js"></script>
+<script>
+const Q=[['Which planet is closest to the sun?','Mercury','Venus',0],['How many bits are in a byte?','8','16',0],['What does HTML stand for?','HyperText Markup Language','High Tech Modern Language',0],
+['Which is bigger?','2^10','10^3',0],['What year did Windows 95 come out?','1995','1998',0],['Which ocean is the largest?','Atlantic','Pacific',1],['Fastest land animal?','Cheetah','Lion',0],
+['Water boils at sea level at...','90 °C','100 °C',1],['Which language runs in web browsers?','JavaScript','COBOL',0],['How many sides does a hexagon have?','5','6',1],['Capital of Japan?','Kyoto','Tokyo',1],
+['Binary 101 is...','5','3',0],['Which is a prime number?','21','23',1],['Light from the sun reaches Earth in about...','8 minutes','8 seconds',0],['Who painted the Mona Lisa?','Leonardo da Vinci','Van Gogh',0]]
+let order=[], i=0, score=0, mode=null, hold=0, side=null, lock=0
+document.getElementById('cam').onclick=async()=>{ try{ await Motion.start(document.querySelector('video')); begin('cam') }catch(e){ document.getElementById('err').textContent='No camera available ('+e.name+'). Try clicking instead.' } }
+document.getElementById('mouse').onclick=()=>begin('mouse')
+document.getElementById('L').onclick=()=>mode==='mouse'&&answer(0); document.getElementById('R').onclick=()=>mode==='mouse'&&answer(1)
+function begin(m){ mode=m; document.getElementById('start').style.display='none'; if(m==='mouse')document.getElementById('bar').style.display='none'; order=Q.map((_,k)=>k).sort(()=>Math.random()-.5).slice(0,10); i=0; score=0; show() }
+function show(){ if(i>=order.length){ document.getElementById('q').textContent=`Done: ${score} of ${order.length} right. Click here to play again.`; document.getElementById('q').onclick=()=>begin(mode); L.textContent=R.textContent=''; return }
+  const [q,a,b]=Q[order[i]]; document.getElementById('q').textContent=q; document.getElementById('q').onclick=null; L.textContent=a; R.textContent=b; L.style.background=R.style.background=''; document.getElementById('score').textContent=`Question ${i+1} of ${order.length}   Score ${score}` }
+function answer(k){ if(lock>0||i>=order.length)return; const right=Q[order[i]][3]===k; if(right)score++; (k?R:L).style.background=right?'#143':'#411'; lock=1.2; hold=0 }
+const L=document.getElementById('L'), R=document.getElementById('R')
+let last=performance.now()
+function frame(t){ const dt=(t-last)/1000; last=t
+  if(lock>0){ lock-=dt; if(lock<=0){ i++; show() } }
+  else if(mode==='cam'&&i<order.length){ const m=Motion.read(); const s=m&&m.amount>0.004?(m.x<0.4?0:m.x>0.6?1:null):side
+    if(s!==null&&s===side) hold+=dt; else { side=s; hold=0 }
+    L.classList.toggle('hot',side===0); R.classList.toggle('hot',side===1)
+    document.getElementById('fill').style.width=Math.min(100,hold/1.5*100)+'%'; if(hold>1.5&&side!==null)answer(side) }
+  requestAnimationFrame(frame) }
+requestAnimationFrame(frame)
+</script></body></html>

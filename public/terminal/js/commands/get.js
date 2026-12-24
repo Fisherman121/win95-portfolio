@@ -9,7 +9,7 @@ terminal.addCommand("get", async function(args) {
     terminal.print(">>> ", Color.COLOR_2)
     terminal.printLine(value)
 }, {
-    description: "get a value from the server",
+    description: "get a value saved in this browser",
     args: {
         key: "the key to get the value of"
     },

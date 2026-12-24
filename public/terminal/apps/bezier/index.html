@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bezier curves</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="add">Add point</button><button id="rem">Remove point</button><button id="anim">Animate: on</button>
+<span class="hint">Drag the points. The lines show how the curve is built (de Casteljau).</span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let P=[[.15,.75],[.3,.2],[.7,.2],[.85,.75]].map(([x,y])=>({x:x*App.w,y:y*App.h})), drag=null, t=0, anim=true
+document.getElementById('add').onclick=()=>P.push({x:App.w*(.2+Math.random()*.6),y:App.h*(.2+Math.random()*.6)})
+document.getElementById('rem').onclick=()=>P.length>2&&P.pop()
+document.getElementById('anim').onclick=e=>{anim=!anim;e.target.textContent='Animate: '+(anim?'on':'off')}
+cv.addEventListener('pointerdown',e=>{const m=App.pos(e,cv); drag=P.find(p=>Math.hypot(p.x-m.x,p.y-m.y)<16)})
+cv.addEventListener('pointermove',e=>{if(drag)Object.assign(drag,App.pos(e,cv))}); addEventListener('pointerup',()=>drag=null)
+const lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})
+function at(t){let q=P; while(q.length>1){const r=[];for(let i=0;i<q.length-1;i++)r.push(lerp(q[i],q[i+1],t));q=r}return q[0]}
+App.loop(dt=>{
+  if(anim)t=(t+dt*0.25)%1
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  let q=P, level=0
+  while(q.length>1){ ctx.strokeStyle=`hsla(${level*50},70%,60%,${level?0.8:0.4})`;ctx.lineWidth=1;ctx.beginPath(); q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke()
+    if(level)q.forEach(p=>{ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()})
+    const r=[];for(let i=0;i<q.length-1;i++)r.push(lerp(q[i],q[i+1],t));q=r;level++ }
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath(); for(let i=0;i<=200;i++){const p=at(i/200); i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)} ctx.stroke()
+  const e=at(t); ctx.fillStyle='#ff0';ctx.beginPath();ctx.arc(e.x,e.y,6,0,7);ctx.fill()
+  P.forEach(p=>{ctx.fillStyle='#000';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,8,0,7);ctx.fill();ctx.stroke()})
+})
+</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image crop</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><input type="file" id="file" accept="image/*"><button id="save">Save crop</button>
+<label class="hint">ratio</label><select id="ratio"><option value="0">free</option><option value="1">1:1</option><option value="1.7778">16:9</option><option value="1.3333">4:3</option></select>
+<span class="hint" id="info">Open an image, then drag a box over the part to keep. Nothing leaves your computer.</span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let img=null, fit=null, sel=null, start=null
+document.getElementById('file').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const i=new Image(); i.onload=()=>{img=i;sel=null}; i.src=URL.createObjectURL(f) }
+function layout(){ if(!img)return; const s=Math.min((App.w-20)/img.width,(App.h-60)/img.height,1); fit={s,x:(App.w-img.width*s)/2,y:40+(App.h-50-img.height*s)/2,w:img.width*s,h:img.height*s} }
+cv.addEventListener('pointerdown',e=>{ if(!img)return; start=App.pos(e,cv); sel={x:start.x,y:start.y,w:0,h:0} })
+cv.addEventListener('pointermove',e=>{ if(!start)return; const p=App.pos(e,cv), r=+document.getElementById('ratio').value
+  let w=p.x-start.x, h=p.y-start.y; if(r){ h=Math.sign(h||1)*Math.abs(w)/r }
+  sel={x:Math.min(start.x,start.x+w),y:Math.min(start.y,start.y+h),w:Math.abs(w),h:Math.abs(h)} })
+addEventListener('pointerup',()=>start=null)
+document.getElementById('save').onclick=()=>{ if(!img||!sel||sel.w<2)return; layout()
+  const x=Math.max(0,(sel.x-fit.x)/fit.s), y=Math.max(0,(sel.y-fit.y)/fit.s), w=Math.min(img.width-x,sel.w/fit.s), h=Math.min(img.height-y,sel.h/fit.s)
+  const o=document.createElement('canvas'); o.width=Math.round(w); o.height=Math.round(h); o.getContext('2d').drawImage(img,x,y,w,h,0,0,o.width,o.height)
+  const a=document.createElement('a'); a.download='cropped.png'; a.href=o.toDataURL('image/png'); a.click() }
+App.loop(()=>{
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  if(!img)return; layout(); ctx.drawImage(img,fit.x,fit.y,fit.w,fit.h)
+  if(sel&&sel.w>1){ ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(0,0,App.w,sel.y); ctx.fillRect(0,sel.y+sel.h,App.w,App.h); ctx.fillRect(0,sel.y,sel.x,sel.h); ctx.fillRect(sel.x+sel.w,sel.y,App.w,sel.h)
+    ctx.strokeStyle='#fff';ctx.setLineDash([5,4]);ctx.strokeRect(sel.x,sel.y,sel.w,sel.h);ctx.setLineDash([])
+    document.getElementById('info').textContent=`${Math.round(sel.w/fit.s)} x ${Math.round(sel.h/fit.s)} px` }
+})
+</script></body></html>

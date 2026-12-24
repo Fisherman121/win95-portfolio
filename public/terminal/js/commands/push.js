@@ -7,12 +7,12 @@ terminal.addCommand("push", async function(args) {
     await terminal.modules.load("cliapi", terminal)
     let result = await terminal.modules.cliapi.pushFile(file.name, content)
     if (result.ok) {
-        terminal.printSuccess("pushed file to server")
+        terminal.printSuccess("saved a copy of the file")
     } else {
         throw new Error(result.error)
     }
 }, {
-    description: "push a file to the server",
+    description: "save a copy of a file in this browser",
     args: {
         "file:f": "file to push"
     }

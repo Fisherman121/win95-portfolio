@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live rocket</title><link rel="stylesheet" href="../common.css"><style>video{position:absolute;right:6px;bottom:6px;width:120px;transform:scaleX(-1);opacity:.6;border:1px solid #444}</style></head><body>
+<canvas></canvas><video muted playsinline></video>
+<div class="center" id="start"><div style="font-size:18px;color:#fff">Live rocket</div>
+<div>Move your body left and right in front of the camera to steer the rocket around the rocks.<br>The camera picture stays on your device.</div>
+<div><button id="cam">Play with camera</button> <button id="mouse">Play with mouse or arrow keys</button></div><div id="err" style="color:#f66"></div></div>
+<script src="../common.js"></script><script src="../camera.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let mode=null, x=0.5, target=0.5, rocks=[], t=0, score=0, best=+localStorage.getItem('rocket-best')||0, dead=false, spawn=0
+document.getElementById('cam').onclick=async()=>{ try{ await Motion.start(document.querySelector('video')); go('cam') }catch(e){ document.getElementById('err').textContent='No camera available ('+e.name+'). Try the mouse instead.' } }
+document.getElementById('mouse').onclick=()=>go('mouse')
+function go(m){ mode=m; document.getElementById('start').style.display='none'; restart() }
+function restart(){ rocks=[]; t=0; score=0; dead=false }
+cv.addEventListener('pointermove',e=>{ if(mode==='mouse') target=App.pos(e,cv).x/App.w })
+cv.addEventListener('pointerdown',e=>{ if(dead)restart(); else if(mode==='mouse') target=App.pos(e,cv).x/App.w })
+addEventListener('keydown',e=>{ if(e.key==='ArrowLeft')target=Math.max(0,target-0.08); if(e.key==='ArrowRight')target=Math.min(1,target+0.08); if(dead&&e.code==='Space')restart() })
+App.loop(dt=>{
+  const W=App.w,H=App.h
+  ctx.fillStyle='#02030a';ctx.fillRect(0,0,W,H)
+  if(!mode)return
+  if(mode==='cam'){ const m=Motion.read(); if(m) target=Math.min(1,Math.max(0,(m.x-0.5)*1.6+0.5)) }
+  if(!dead){ t+=dt; score=Math.floor(t*10); x+=(target-x)*Math.min(1,dt*6)
+    spawn-=dt; if(spawn<=0){ rocks.push({x:Math.random(),y:-30,r:14+Math.random()*22,v:140+t*6+Math.random()*80}); spawn=Math.max(0.18,0.8-t*0.015) }
+    for(const r of rocks) r.y+=r.v*dt; rocks=rocks.filter(r=>r.y<H+40)
+    for(const r of rocks) if(Math.hypot(r.x*W-x*W,r.y-(H-60))<r.r+14){ dead=true; if(score>best){best=score;localStorage.setItem('rocket-best',best)} } }
+  ctx.fillStyle='#776'; for(const r of rocks){ctx.beginPath();ctx.arc(r.x*W,r.y,r.r,0,7);ctx.fill()}
+  const rx=x*W, ry=H-60; ctx.fillStyle='#eee';ctx.beginPath();ctx.moveTo(rx,ry-22);ctx.lineTo(rx+12,ry+14);ctx.lineTo(rx-12,ry+14);ctx.fill()
+  ctx.fillStyle=`hsl(${30+Math.random()*20},100%,60%)`;ctx.beginPath();ctx.moveTo(rx-7,ry+14);ctx.lineTo(rx,ry+26+Math.random()*10);ctx.lineTo(rx+7,ry+14);ctx.fill()
+  ctx.fillStyle='#fff';ctx.font='bold 16px monospace';ctx.textAlign='left';ctx.fillText(`Score ${score}   Best ${best}`,12,24)
+  if(dead){ctx.textAlign='center';ctx.font='bold 24px monospace';ctx.fillText('Hit a rock',W/2,H/2);ctx.font='15px monospace';ctx.fillText('Click or press Space to go again',W/2,H/2+28)}
+})
+</script></body></html>

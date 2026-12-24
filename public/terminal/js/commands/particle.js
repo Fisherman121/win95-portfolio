@@ -1,8 +1,8 @@
 terminal.addCommand("particle", async function(args) {
     await terminal.modules.load("window", terminal)
     let terminalWindow = terminal.modules.window.make({
-        iframeUrl: "../particle/?p=" + encodeURIComponent(args.n),
-        name: "Click to change gravity"
+        iframeUrl: "apps/particle/?p=" + encodeURIComponent(args.n),
+        name: "Particles: hold the mouse to pull"
     })
     terminal.onInterrupt(() => {
         terminalWindow.close()
@@ -15,5 +15,4 @@ terminal.addCommand("particle", async function(args) {
     standardVals: {
         n: 100000
     },
-    isSecret: true
 })

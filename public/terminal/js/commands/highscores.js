@@ -41,7 +41,7 @@ terminal.addCommand("highscores", async function(args) {
     }
 
 }, {
-    description: "Show global highscores for a game",
+    description: "Show the highscores saved in this browser for a game",
     args: {
         "game:s": "the game to show the highscores for",
         "?n:s": "only show highscores with this name",

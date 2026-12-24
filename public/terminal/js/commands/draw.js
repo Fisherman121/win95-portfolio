@@ -1,7 +1,7 @@
 terminal.addCommand("draw", async function() {
     await terminal.modules.load("window", terminal)
     let terminalWindow = terminal.modules.window.make({
-        iframeUrl: "../draw/",
+        iframeUrl: "apps/draw/",
         name: "Draw"
     })
     terminal.onInterrupt(() => {

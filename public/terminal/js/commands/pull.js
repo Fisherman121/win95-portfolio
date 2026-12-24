@@ -7,19 +7,19 @@ terminal.addCommand("pull", async function(args) {
     await terminal.modules.load("cliapi", terminal)
     let content = await terminal.modules.cliapi.pullFile(args.file)
     if (content == "undefined") {
-        throw new Error("file does not exist on server")
+        throw new Error("no file with that name was saved with push")
     }
 
     try {
         let file = TerminalFile.fromObject(JSON.parse(content)).setName(args.file)
         terminal.currDirectory.addChild(file)
-        terminal.printSuccess("pulled file from server")
+        terminal.printSuccess("got the file back")
     } catch (e) {
         console.error(e)
         throw new Error("pulled file is not a valid file")
     }
 }, {
-    description: "pull a file from the server",
+    description: "get back a file saved with push",
     args: {
         "file": "file to pull"
     }

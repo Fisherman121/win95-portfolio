@@ -302,7 +302,7 @@ function OpenProject() {
           width="100%"
           height="100%"
           frameBorder="0"
-          allow="autoplay; encrypted-media; picture-in-picture"
+          allow="autoplay; encrypted-media; picture-in-picture; camera; geolocation; fullscreen; clipboard-write"
           allowFullScreen
           scrolling="yes"
         />

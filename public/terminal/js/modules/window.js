@@ -53,6 +53,7 @@ terminal.modules.window = {
         if (iframeUrl) {
             const iframe = terminal.document.createElement("iframe")
             iframe.src = iframeUrl
+            iframe.allow = "camera; geolocation; fullscreen; clipboard-write"
             content.appendChild(iframe)
             terminal.body.appendChild(windowContainer)
 

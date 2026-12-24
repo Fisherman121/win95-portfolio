@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardioid</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><label class="hint">points</label><input id="n" type="range" min="10" max="600" value="200">
+<label class="hint">times</label><input id="m" type="range" min="0" max="100" step="0.01" value="2"><span class="hint" id="v"></span>
+<button id="play">Play</button></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv), N=document.getElementById('n'), M=document.getElementById('m')
+let play=false; document.getElementById('play').onclick=e=>{play=!play;e.target.textContent=play?'Pause':'Play'}
+App.loop(dt=>{
+  if(play){M.value=(+M.value+dt*0.2)%100}
+  const n=+N.value, m=+M.value, r=Math.min(App.w,App.h)/2-30, cx=App.w/2, cy=App.h/2+12
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  ctx.strokeStyle='#333';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()
+  const p=i=>{const a=i/n*Math.PI*2+Math.PI;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+  ctx.lineWidth=1
+  for(let i=0;i<n;i++){ const [x1,y1]=p(i),[x2,y2]=p(i*m); ctx.strokeStyle=`hsla(${i/n*360},80%,60%,.7)`;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke() }
+  document.getElementById('v').textContent='point i joins point i x '+m.toFixed(2)
+})
+</script></body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raycasting</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="view">View: top</button><button id="walls">New walls</button><label class="hint">rays</label><input id="n" type="range" min="10" max="720" value="240">
+<span class="hint" id="hint"></span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let walls=[], me={x:0,y:0,a:0}, mode='top', keys={}, drawing=null
+function newWalls(){ const W=App.w,H=App.h; walls=[[0,0,W,0],[W,0,W,H],[W,H,0,H],[0,H,0,0]]
+  for(let i=0;i<7;i++){const x=Math.random()*W,y=Math.random()*H,a=Math.random()*Math.PI,l=60+Math.random()*180; walls.push([x,y,x+Math.cos(a)*l,y+Math.sin(a)*l])}
+  me={x:W/2,y:H/2,a:0} }
+newWalls()
+document.getElementById('walls').onclick=newWalls
+document.getElementById('view').onclick=e=>{mode=mode==='top'?'3d':'top';e.target.textContent='View: '+mode}
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true); addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false)
+cv.addEventListener('pointerdown',e=>{ const p=App.pos(e,cv); if(mode==='top'){ if(e.shiftKey||e.button===2){drawing=[p.x,p.y,p.x,p.y];walls.push(drawing)} else {me.x=p.x;me.y=p.y} } })
+cv.addEventListener('pointermove',e=>{ const p=App.pos(e,cv); if(drawing){drawing[2]=p.x;drawing[3]=p.y} else if(mode==='top'){ me.a=Math.atan2(p.y-me.y,p.x-me.x); if(e.buttons){me.x=p.x;me.y=p.y} } })
+addEventListener('pointerup',()=>drawing=null); cv.addEventListener('contextmenu',e=>e.preventDefault())
+function cast(x,y,a){ const dx=Math.cos(a),dy=Math.sin(a); let best=Infinity
+  for(const [x1,y1,x2,y2] of walls){ const ex=x2-x1,ey=y2-y1, den=dx*ey-dy*ex; if(Math.abs(den)<1e-9)continue
+    const t=((x1-x)*ey-(y1-y)*ex)/den, u=((x1-x)*dy-(y1-y)*dx)/den; if(t>0&&u>=0&&u<=1&&t<best)best=t } return best }
+App.loop(dt=>{
+  if(keys['a']||keys['arrowleft'])me.a-=2*dt; if(keys['d']||keys['arrowright'])me.a+=2*dt
+  const mv=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0); if(mv){const nx=me.x+Math.cos(me.a)*mv*150*dt,ny=me.y+Math.sin(me.a)*mv*150*dt; if(cast(me.x,me.y,Math.atan2(ny-me.y,nx-me.x)*1)>Math.hypot(nx-me.x,ny-me.y)+4){me.x=nx;me.y=ny}}
+  const n=+document.getElementById('n').value, fov=Math.PI/2.5
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  if(mode==='top'){
+    ctx.strokeStyle='rgba(255,230,120,.25)';ctx.beginPath()
+    for(let i=0;i<n;i++){const a=me.a-fov/2+fov*i/(n-1), d=cast(me.x,me.y,a); ctx.moveTo(me.x,me.y);ctx.lineTo(me.x+Math.cos(a)*d,me.y+Math.sin(a)*d)} ctx.stroke()
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath(); for(const w of walls){ctx.moveTo(w[0],w[1]);ctx.lineTo(w[2],w[3])} ctx.stroke();ctx.lineWidth=1
+    ctx.fillStyle='#ff0';ctx.beginPath();ctx.arc(me.x,me.y,5,0,7);ctx.fill()
+    document.getElementById('hint').textContent='Move the mouse to look, click or drag to move. Shift-drag draws a wall. WASD works too.'
+  } else {
+    const H=App.h, cw=App.w/n
+    ctx.fillStyle='#111';ctx.fillRect(0,H/2,App.w,H/2)
+    for(let i=0;i<n;i++){ const off=-fov/2+fov*i/(n-1), d=cast(me.x,me.y,me.a+off)*Math.cos(off), h=Math.min(H,18000/d), s=Math.max(20,255-d*0.5)|0
+      ctx.fillStyle=`rgb(${s},${s*0.9|0},${s*0.6|0})`;ctx.fillRect(i*cw,(H-h)/2,cw+1,h) }
+    document.getElementById('hint').textContent='WASD or arrow keys to walk.'
+  }
+})
+</script></body></html>

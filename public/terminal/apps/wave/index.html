@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="flat">Flatten</button><label class="hint">damping</label><input id="dmp" type="range" min="0" max="0.05" step="0.001" value="0.004">
+<label class="hint">speed</label><input id="c" type="range" min="0.05" max="0.5" step="0.01" value="0.25"><span class="hint">Drag the string to make waves.</span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+const N=300; let y=new Float32Array(N), v=new Float32Array(N), down=false, mx=0, my=0
+document.getElementById('flat').onclick=()=>{y.fill(0);v.fill(0)}
+cv.addEventListener('pointerdown',e=>{down=true;({x:mx,y:my}=App.pos(e,cv))}); cv.addEventListener('pointermove',e=>{({x:mx,y:my}=App.pos(e,cv))}); addEventListener('pointerup',()=>down=false)
+App.loop(()=>{
+  const c=+document.getElementById('c').value, d=+document.getElementById('dmp').value, mid=App.h/2
+  for(let s=0;s<4;s++){
+    if(down){ const i=Math.round(mx/App.w*(N-1)); for(let k=-3;k<=3;k++){const j=i+k; if(j>0&&j<N-1){y[j]=(my-mid);v[j]=0}} }
+    for(let i=1;i<N-1;i++) v[i]+=c*(y[i-1]+y[i+1]-2*y[i])
+    for(let i=1;i<N-1;i++){ v[i]*=1-d; y[i]+=v[i] } y[0]=y[N-1]=0 }
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  ctx.strokeStyle='#222';ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(App.w,mid);ctx.stroke()
+  ctx.strokeStyle='#6cf';ctx.lineWidth=2;ctx.beginPath()
+  for(let i=0;i<N;i++){const x=i/(N-1)*App.w; i?ctx.lineTo(x,mid+y[i]):ctx.moveTo(x,mid+y[i])} ctx.stroke()
+})
+</script></body></html>

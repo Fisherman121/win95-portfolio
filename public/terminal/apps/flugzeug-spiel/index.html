@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plane</title><link rel="stylesheet" href="../common.css"></head><body>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let st, best=+localStorage.getItem('plane-best')||0
+function reset(){ st={y:App.h/2,vy:0,dist:0,speed:220,obs:[],gap:0,alive:true,started:false,clouds:Array.from({length:6},()=>({x:Math.random()*App.w,y:Math.random()*App.h*0.6,s:0.3+Math.random()*0.5}))} }
+reset()
+const up=()=>{ if(!st.alive){reset();return} st.started=true; st.vy=-330 }
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();up()}}); cv.addEventListener('pointerdown',up)
+App.loop(dt=>{
+  const W=App.w,H=App.h, X=W*0.22
+  if(st.alive&&st.started){
+    st.vy+=900*dt; st.y+=st.vy*dt; st.dist+=st.speed*dt; st.speed+=6*dt
+    st.gap-=st.speed*dt
+    if(st.gap<=0){ const g=Math.max(130,220-st.dist/150), c=60+Math.random()*(H-120-g)+g/2; st.obs.push({x:W+40,top:c-g/2,bot:c+g/2,w:46}); st.gap=260+Math.random()*120 }
+    for(const o of st.obs)o.x-=st.speed*dt; st.obs=st.obs.filter(o=>o.x>-80)
+    for(const o of st.obs) if(X+16>o.x&&X-16<o.x+o.w&&(st.y-9<o.top||st.y+9>o.bot)) st.alive=false
+    if(st.y>H-10||st.y<0) st.alive=false
+    if(!st.alive){ const s=Math.floor(st.dist/10); if(s>best){best=s;localStorage.setItem('plane-best',best)} }
+  }
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0b2a4a'); g.addColorStop(1,'#3d7ab8'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H)
+  ctx.fillStyle='rgba(255,255,255,.25)'; for(const c of st.clouds){ c.x-=st.speed*c.s*dt*(st.started?1:0.2); if(c.x<-120){c.x=W+60;c.y=Math.random()*H*0.6} ctx.beginPath();ctx.ellipse(c.x,c.y,60*c.s+20,16*c.s+8,0,0,7);ctx.fill() }
+  ctx.fillStyle='#2d4a2a'; for(const o of st.obs){ ctx.fillRect(o.x,0,o.w,o.top); ctx.fillRect(o.x,o.bot,o.w,H-o.bot); ctx.fillStyle='#3e6b39'; ctx.fillRect(o.x-4,o.top-14,o.w+8,14); ctx.fillRect(o.x-4,o.bot,o.w+8,14); ctx.fillStyle='#2d4a2a' }
+  ctx.save(); ctx.translate(X,st.y); ctx.rotate(Math.max(-0.5,Math.min(0.7,st.vy/600)))
+  ctx.fillStyle='#e8e8e8'; ctx.beginPath(); ctx.ellipse(0,0,20,6,0,0,7); ctx.fill(); ctx.fillStyle='#d33'; ctx.fillRect(-6,-2,8,14); ctx.fillRect(-20,-10,6,10); ctx.fillStyle='#8cf'; ctx.fillRect(8,-4,6,3); ctx.restore()
+  ctx.fillStyle='#fff'; ctx.font='bold 18px monospace'; ctx.textAlign='left'; ctx.fillText('Distance '+Math.floor(st.dist/10)+'   Best '+best,12,26)
+  ctx.textAlign='center'; ctx.font='16px monospace'
+  if(!st.started) ctx.fillText('Tap or press Space to fly up. Miss the towers.',W/2,H/2+60)
+  if(!st.alive){ ctx.font='bold 26px monospace'; ctx.fillText('Crashed',W/2,H/2-10); ctx.font='16px monospace'; ctx.fillText('Tap or press Space to fly again',W/2,H/2+20) }
+})
+</script></body></html>

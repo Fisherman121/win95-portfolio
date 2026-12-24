@@ -1,7 +1,7 @@
 terminal.addCommand("image-crop", async function() {
     await terminal.modules.load("window", terminal)
     let terminalWindow = terminal.modules.window.make({
-        iframeUrl: "../image-crop/",
+        iframeUrl: "apps/image-crop/",
         name: "Image Cropper"
     })
     terminal.onInterrupt(() => {

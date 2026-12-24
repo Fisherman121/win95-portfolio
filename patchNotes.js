@@ -9,6 +9,7 @@ const patchNotes = [
       "Added a Terminal window with tools and games",
       "Added DOS Prompt, a real DOS emulator",
       "Added Code Runner for Python and JavaScript",
+      "Terminal: physics, slime, draw, plotter, plane and 14 more apps now open, and highscores save in your browser",
       "Winamp plays Monkeys Spinning Monkeys by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
       "Resume coming soon",
       "Original design and code by Yute, used under the MIT License"

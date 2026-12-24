@@ -40,7 +40,9 @@ terminal.addCommand("alias", function(args) {
     }
 
     if (actionCount == 0) {
-        TerminalParser.parseArgs(["--help"], this)
+        terminal.printLine("Usage: alias <name> <command>   (alias -s shows all, alias -r <name> removes one)")
+        terminal.print("Example: ")
+        terminal.printCommand("alias hello hi")
     }
 }, {
     description: "create a new alias for a given function",

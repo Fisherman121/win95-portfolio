@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="run">Simulate (Space)</button><button id="cloth">Cloth</button><button id="clear">Clear</button>
+<span class="hint" id="hint">Click to add points. Click a point, then another, to join them. Right-click or double-click a point to pin it.</span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv = document.querySelector('canvas'), ctx = App.canvas(cv)
+let pts = [], sticks = [], running = false, sel = null, drag = null, mouse = {x:0,y:0}
+const R = 6, G = 900
+function add(x, y, pinned=false){ const p={x,y,ox:x,oy:y,pinned}; pts.push(p); return p }
+function link(a,b){ if(a===b||sticks.some(s=>(s.a===a&&s.b===b)||(s.a===b&&s.b===a)))return; sticks.push({a,b,len:Math.hypot(a.x-b.x,a.y-b.y)}) }
+function near(x,y){ return pts.find(p=>Math.hypot(p.x-x,p.y-y)<R*2) }
+function cloth(){ pts=[];sticks=[];running=false; const cols=Math.min(28,Math.floor(App.w/28)), rows=14, gap=Math.min(22,(App.w-80)/cols)
+  const x0=(App.w-cols*gap)/2, y0=60, grid=[]
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){ const p=add(x0+i*gap,y0+j*gap,j===0&&i%4===0); grid.push(p)
+    if(i>0)link(grid[grid.length-2],p); if(j>0)link(grid[(j-1)*(cols+1)+i],p) }
+  setRun(true) }
+function setRun(v){ running=v; document.getElementById('run').textContent=running?'Pause (Space)':'Simulate (Space)' }
+cv.addEventListener('contextmenu',e=>e.preventDefault())
+cv.addEventListener('pointerdown',e=>{ const m=App.pos(e,cv), p=near(m.x,m.y)
+  if(e.button===2){ if(p)p.pinned=!p.pinned; return }
+  if(running){ if(p){drag=p} else { cutAt(m) ; drag='cut'} return }
+  if(p){ if(sel&&sel!==p){link(sel,p);sel=null} else sel=p } else { const q=add(m.x,m.y); if(sel)link(sel,q); sel=q } })
+cv.addEventListener('dblclick',e=>{ const m=App.pos(e,cv), p=near(m.x,m.y); if(p)p.pinned=!p.pinned })
+cv.addEventListener('pointermove',e=>{ mouse=App.pos(e,cv); if(drag&&drag!=='cut'){drag.x=mouse.x;drag.y=mouse.y} else if(drag==='cut')cutAt(mouse) })
+addEventListener('pointerup',()=>drag=null)
+function cutAt(m){ sticks=sticks.filter(s=>{ const mx=(s.a.x+s.b.x)/2,my=(s.a.y+s.b.y)/2; return Math.hypot(mx-m.x,my-m.y)>10 }) }
+addEventListener('keydown',e=>{ if(e.code==='Space'){e.preventDefault();setRun(!running)} })
+document.getElementById('run').onclick=()=>setRun(!running)
+document.getElementById('cloth').onclick=cloth
+document.getElementById('clear').onclick=()=>{pts=[];sticks=[];sel=null;setRun(false)}
+setTimeout(cloth,50)
+App.loop(dt=>{
+  if(running){
+    for(const p of pts){ if(p.pinned||p===drag)continue; const vx=(p.x-p.ox)*0.995, vy=(p.y-p.oy)*0.995; p.ox=p.x;p.oy=p.y; p.x+=vx; p.y+=vy+G*dt*dt
+      if(p.y>App.h-R){p.y=App.h-R;p.oy=p.y+vy*0.5} if(p.x<R)p.x=R; if(p.x>App.w-R)p.x=App.w-R }
+    for(let k=0;k<6;k++)for(const s of sticks){ const dx=s.b.x-s.a.x,dy=s.b.y-s.a.y,d=Math.hypot(dx,dy)||1,f=(d-s.len)/d/2
+      if(d>s.len*4){s.broken=true;continue}
+      const fa=s.a.pinned||s.a===drag?0:1, fb=s.b.pinned||s.b===drag?0:1, t=fa+fb; if(!t)continue
+      s.a.x+=dx*f*2*fa/t; s.a.y+=dy*f*2*fa/t; s.b.x-=dx*f*2*fb/t; s.b.y-=dy*f*2*fb/t }
+    sticks=sticks.filter(s=>!s.broken)
+  }
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  ctx.strokeStyle='#8cf';ctx.lineWidth=1.5;ctx.beginPath(); for(const s of sticks){ctx.moveTo(s.a.x,s.a.y);ctx.lineTo(s.b.x,s.b.y)} ctx.stroke()
+  if(!running&&sel){ctx.strokeStyle='#555';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(sel.x,sel.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();ctx.setLineDash([])}
+  const small=pts.length>120
+  for(const p of pts){ if(small&&!p.pinned)continue; ctx.fillStyle=p.pinned?'#f66':p===sel?'#ff0':'#fff'; ctx.beginPath();ctx.arc(p.x,p.y,small?3:R/1.5,0,7);ctx.fill() }
+  document.getElementById('hint').textContent = running ? 'Drag points to pull them. Drag empty space to cut. Space to pause.' : 'Click to add points. Click a point, then another, to join them. Double-click a point to pin it.'
+})
+</script></body></html>

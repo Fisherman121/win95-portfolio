@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ant colony</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="run">Start ants</button><button id="rand">20 random cities</button><button id="clear">Clear</button>
+<span class="hint" id="info">Click to place cities, then start the ants. They look for a short round trip.</span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let C=[], tau=[], best=null, bestLen=Infinity, running=false, iter=0
+const dist=(a,b)=>Math.hypot(C[a].x-C[b].x,C[a].y-C[b].y)
+function reset(){ const n=C.length; tau=Array.from({length:n},()=>new Float64Array(n).fill(1)); best=null; bestLen=Infinity; iter=0 }
+cv.addEventListener('pointerdown',e=>{ C.push(App.pos(e,cv)); reset() })
+document.getElementById('rand').onclick=()=>{ C=Array.from({length:20},()=>({x:40+Math.random()*(App.w-80),y:60+Math.random()*(App.h-100)})); reset() }
+document.getElementById('clear').onclick=()=>{C=[];reset();running=false;btn()}
+document.getElementById('run').onclick=()=>{running=!running;btn()}
+function btn(){document.getElementById('run').textContent=running?'Pause ants':'Start ants'}
+function tour(){ const n=C.length, seen=new Uint8Array(n); let cur=Math.random()*n|0; const t=[cur]; seen[cur]=1
+  for(let k=1;k<n;k++){ let sum=0; const w=new Float64Array(n)
+    for(let j=0;j<n;j++) if(!seen[j]){ w[j]=Math.pow(tau[cur][j],1)*Math.pow(1/(dist(cur,j)+1e-6),3); sum+=w[j] }
+    let r=Math.random()*sum, nx=-1; for(let j=0;j<n;j++) if(!seen[j]){ r-=w[j]; nx=j; if(r<=0)break }
+    seen[nx]=1; t.push(nx); cur=nx } return t }
+const len=t=>t.reduce((s,c,i)=>s+dist(c,t[(i+1)%t.length]),0)
+App.loop(()=>{
+  const n=C.length
+  if(running&&n>2){ const ants=[]; for(let a=0;a<Math.max(10,n);a++){const t=tour(),l=len(t); ants.push([t,l]); if(l<bestLen){bestLen=l;best=t}}
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)tau[i][j]*=0.9
+    for(const [t,l] of ants) t.forEach((c,i)=>{const d=t[(i+1)%n]; tau[c][d]+=100/l; tau[d][c]+=100/l}); iter++ }
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  if(n>1){ let mx=0; for(let i=0;i<n;i++)for(let j=0;j<n;j++)mx=Math.max(mx,tau[i][j])
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=tau[i][j]/mx; if(a<0.05)continue; ctx.strokeStyle=`rgba(90,160,255,${a*0.6})`;ctx.beginPath();ctx.moveTo(C[i].x,C[i].y);ctx.lineTo(C[j].x,C[j].y);ctx.stroke()} }
+  if(best){ ctx.strokeStyle='#fd4';ctx.lineWidth=2;ctx.beginPath(); best.forEach((c,i)=>i?ctx.lineTo(C[c].x,C[c].y):ctx.moveTo(C[c].x,C[c].y)); ctx.closePath();ctx.stroke();ctx.lineWidth=1 }
+  ctx.fillStyle='#fff'; for(const c of C){ctx.beginPath();ctx.arc(c.x,c.y,4,0,7);ctx.fill()}
+  if(best) document.getElementById('info').textContent=`${n} cities, round ${iter}, best trip ${Math.round(bestLen)} px`
+})
+</script></body></html>

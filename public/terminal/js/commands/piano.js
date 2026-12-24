@@ -2,10 +2,10 @@ const asciiPiano = `+-+---+---+-+-+---+---+---+-+-+---+---+-+
 | | C | D | | | F | G | A | | | C | D | |
 | | # | # | | | # | # | # | | | # | # | |
 | |   |   | | |   |   |   | | |   |   | |
-| | q | w | | | r | t | z | | | i | o | |
+| | q | w | | | r | t |y/z| | | i | o | |
 | +---+---+ | +---+---+---+ | +---+---+ |
 |   |   |   |   |   |   |   |   |   |   |
-| C | D | E | F | G | A | H | C | D | E |
+| C | D | E | F | G | A | B | C | D | E |
 |   |   |   |   |   |   |   |   |   |   |
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 0 |
 +---+---+---+---+---+---+---+---+---+---+
@@ -28,37 +28,28 @@ USSR Anthem:
   550 989 558 767 336 545 118 7650`
 
 terminal.addCommand("piano", async function(args) {
-    const notesToUrl = {
-        "C": "https://carolinegabriel.com/demo/js-keyboard/sounds/040.wav",
-        "C#": "https://carolinegabriel.com/demo/js-keyboard/sounds/041.wav",
-        "D": "https://carolinegabriel.com/demo/js-keyboard/sounds/042.wav",
-        "D#": "https://carolinegabriel.com/demo/js-keyboard/sounds/043.wav",
-        "E": "https://carolinegabriel.com/demo/js-keyboard/sounds/044.wav",
-        "F": "https://carolinegabriel.com/demo/js-keyboard/sounds/045.wav",
-        "F#": "https://carolinegabriel.com/demo/js-keyboard/sounds/046.wav",
-        "G": "https://carolinegabriel.com/demo/js-keyboard/sounds/047.wav",
-        "G#": "https://carolinegabriel.com/demo/js-keyboard/sounds/048.wav",
-        "A": "https://carolinegabriel.com/demo/js-keyboard/sounds/049.wav",
-        "A#": "https://carolinegabriel.com/demo/js-keyboard/sounds/050.wav",
-        "H": "https://carolinegabriel.com/demo/js-keyboard/sounds/051.wav",
-        "C2": "https://carolinegabriel.com/demo/js-keyboard/sounds/052.wav",
-        "C2#": "https://carolinegabriel.com/demo/js-keyboard/sounds/053.wav",
-        "D2": "https://carolinegabriel.com/demo/js-keyboard/sounds/054.wav",
-        "D2#": "https://carolinegabriel.com/demo/js-keyboard/sounds/055.wav",
-        "E2": "https://carolinegabriel.com/demo/js-keyboard/sounds/056.wav",
-        "F2": "https://carolinegabriel.com/demo/js-keyboard/sounds/057.wav",
-    }
-
-    const audioElements = {}
-    for (let note in notesToUrl) {
-        audioElements[note] = new Audio(notesToUrl[note])
-        audioElements[note].preload = true
+    // notes are synthesised in the browser (C4 = 261.63 Hz), no sound files needed
+    const noteOrder = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
+        "C2", "C2#", "D2", "D2#", "E2", "F2"]
+    const audio = new (window.AudioContext || window.webkitAudioContext)()
+    function playNote(note) {
+        const freq = 261.63 * Math.pow(2, noteOrder.indexOf(note) / 12)
+        const now = audio.currentTime, gain = audio.createGain()
+        gain.gain.setValueAtTime(0.0001, now)
+        gain.gain.exponentialRampToValueAtTime(0.35, now + 0.01)
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6)
+        gain.connect(audio.destination)
+        for (const [mult, type, vol] of [[1, "triangle", 1], [2, "sine", 0.3], [3, "sine", 0.12]]) {
+            const osc = audio.createOscillator(), g = audio.createGain()
+            osc.type = type; osc.frequency.value = freq * mult; g.gain.value = vol
+            osc.connect(g); g.connect(gain); osc.start(now); osc.stop(now + 1.7)
+        }
     }
 
     const keysToNotes = {
         "1": "C", "q": "C#", "2": "D", "w": "D#", "3": "E",
         "4": "F", "r": "F#", "5": "G", "t": "G#", "6": "A",
-        "z": "A#", "7": "H", "8": "C2", "i": "C2#", "9": "D2",
+        "z": "A#", "y": "A#", "7": "B", "8": "C2", "i": "C2#", "9": "D2",
         "o": "D2#", "0": "E2",
     }
 
@@ -73,16 +64,15 @@ terminal.addCommand("piano", async function(args) {
         if (event.repeat) return
         if (event.key in keysToNotes) {
             // play even if already playing
-            let note = keysToNotes[event.key]
-            let audioElement = audioElements[note]
-            audioElement.currentTime = 0
-            audioElement.play()
+            if (audio.state === "suspended") audio.resume()
+            playNote(keysToNotes[event.key])
         }
     })
 
     while (running) {
         await sleep(100)
     }
+    audio.close()
 }, {
     description: "play a piano with your keyboard"
 })

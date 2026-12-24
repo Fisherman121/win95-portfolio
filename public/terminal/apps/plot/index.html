@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plotter</title><link rel="stylesheet" href="../common.css"><style>#f{width:220px}</style></head><body>
+<div class="bar"><span class="hint">f(x) =</span><input id="f" value="sin(x) * x / 2"><button id="add">Add</button><button id="clear">Clear</button>
+<span class="hint">Drag to move, scroll or pinch to zoom.</span><span id="list"></span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let cx=0, cy=0, scale=50, fns=[], err=''
+const COL=['#6cf','#f96','#9f6','#f6c','#ff6','#c9f']
+const env='const {sin,cos,tan,asin,acos,atan,sqrt,abs,log,exp,floor,ceil,round,min,max,pow,sinh,cosh,tanh,PI,E}=Math;const pi=PI,e=E,ln=log;'
+function compile(src){ const js=src.replace(/\^/g,'**').replace(/(\d)([a-z(])/gi,'$1*$2'); if(/[;=`\[\]{}]|=>|\.\w/.test(js.replace(/\d\.\d/g,'')))throw new Error('only maths, please'); const f=new Function('x',env+'return ('+js+')'); f(1); return f }
+function add(){ const s=document.getElementById('f').value.trim(); if(!s)return; try{ fns.push({s,f:compile(s),c:COL[fns.length%COL.length]}); err='' }catch(e){ err='Could not read that: '+e.message } list() }
+function list(){ document.getElementById('list').innerHTML=fns.map(f=>`<span style="color:${f.c}">y = ${f.s.replace(/</g,'&lt;')}</span>`).join(' ')+(err?` <span style="color:#f66">${err}</span>`:'') }
+document.getElementById('add').onclick=add; document.getElementById('f').onkeydown=e=>{if(e.key==='Enter')add()}
+document.getElementById('clear').onclick=()=>{fns=[];list()}
+add()
+const ptrs=new Map(); let lastD=0
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,App.pos(e,cv))})
+cv.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId))return; const p=App.pos(e,cv), o=ptrs.get(e.pointerId)
+  if(ptrs.size===1){cx-=(p.x-o.x)/scale;cy+=(p.y-o.y)/scale} ptrs.set(e.pointerId,p)
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()], d=Math.hypot(a.x-b.x,a.y-b.y); if(lastD)scale*=d/lastD; lastD=d} })
+cv.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);lastD=0})
+cv.addEventListener('wheel',e=>{e.preventDefault();scale*=e.deltaY<0?1.1:1/1.1; scale=Math.max(1e-3,Math.min(1e6,scale))},{passive:false})
+const X=x=>App.w/2+(x-cx)*scale, Y=y=>App.h/2-(y-cy)*scale
+App.loop(()=>{
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  const step=Math.pow(10,Math.floor(Math.log10(80/scale))); const x0=cx-App.w/2/scale, x1=cx+App.w/2/scale, y0=cy-App.h/2/scale, y1=cy+App.h/2/scale
+  ctx.strokeStyle='#1c1c1c';ctx.fillStyle='#666';ctx.font='10px monospace';ctx.beginPath()
+  for(let x=Math.ceil(x0/step)*step;x<x1;x+=step){ctx.moveTo(X(x),0);ctx.lineTo(X(x),App.h)} for(let y=Math.ceil(y0/step)*step;y<y1;y+=step){ctx.moveTo(0,Y(y));ctx.lineTo(App.w,Y(y))} ctx.stroke()
+  ctx.strokeStyle='#666';ctx.beginPath();ctx.moveTo(X(0),0);ctx.lineTo(X(0),App.h);ctx.moveTo(0,Y(0));ctx.lineTo(App.w,Y(0));ctx.stroke()
+  for(let x=Math.ceil(x0/step)*step;x<x1;x+=step) if(Math.abs(x)>step/2) ctx.fillText(+x.toPrecision(6),X(x)+2,Math.min(App.h-4,Math.max(12,Y(0)+12)))
+  for(const f of fns){ ctx.strokeStyle=f.c;ctx.lineWidth=2;ctx.beginPath(); let pen=false, prev=null
+    for(let px=0;px<=App.w;px++){ const x=cx+(px-App.w/2)/scale; let y; try{y=f.f(x)}catch{y=NaN}
+      const sy=Y(y); if(!isFinite(sy)||(prev!==null&&Math.abs(sy-prev)>App.h)){pen=false;prev=null;continue}
+      pen?ctx.lineTo(px,sy):ctx.moveTo(px,sy); pen=true; prev=sy } ctx.stroke() }
+})
+</script></body></html>

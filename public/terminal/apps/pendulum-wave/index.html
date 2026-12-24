@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendulum wave</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="reset">Restart</button><label class="hint">speed</label><input id="sp" type="range" min="0.1" max="4" step="0.1" value="1"><span class="hint" id="t"></span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+const n=Math.max(1,Math.min(App.num('n',20),2000)), off=Math.max(0,Math.min(App.num('o',0.025),1))
+let t=0
+document.getElementById('reset').onclick=()=>t=0
+App.loop(dt=>{
+  t+=dt*document.getElementById('sp').value
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  const top=40, L=App.h-top-40, amp=0.5
+  // pendulum k swings (20+k*offset*20) times per 60 s, so they line up again after one minute
+  for(let k=0;k<n;k++){ const freq=(20+k*off*20)/60, a=amp*Math.cos(2*Math.PI*freq*t)
+    const len=L*(0.35+0.65*k/Math.max(1,n-1)), x0=App.w/2, x=x0+Math.sin(a)*len, y=top+Math.cos(a)*len
+    ctx.strokeStyle='#333';ctx.beginPath();ctx.moveTo(x0,top);ctx.lineTo(x,y);ctx.stroke()
+    ctx.fillStyle=`hsl(${k/n*300},80%,60%)`;ctx.beginPath();ctx.arc(x,y,Math.max(2,Math.min(9,180/n)),0,7);ctx.fill() }
+  document.getElementById('t').textContent=n+' pendulums, '+(t%60).toFixed(1)+' s of 60'
+})
+</script></body></html>

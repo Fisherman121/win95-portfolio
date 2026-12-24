@@ -52,7 +52,7 @@ async function initalLoadScripts() {
     ))
 
     // count page visits
-    window.addEventListener("load", () => setTimeout(() => fetch("api/count_visit.php"), 0))
+    // (visit counting removed: it needed the original server)
 }
 
 initalLoadScripts()

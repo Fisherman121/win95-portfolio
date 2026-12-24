@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virus town</title><link rel="stylesheet" href="../common.css"></head><body>
+<div class="bar"><button id="reset">Restart</button>
+<label class="hint">people staying home</label><input id="home" type="range" min="0" max="90" value="0">
+<label class="hint">infection chance</label><input id="p" type="range" min="5" max="100" value="60">
+<label><input type="checkbox" id="mask"> masks</label><span class="hint" id="info"></span></div>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+// A small town: healthy (grey), sick (red), recovered (green). Change the settings and see the curve change.
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let P=[], hist=[], t=0
+const N=320, R=4, SICK_DAYS=14
+function reset(){ const top=50, gh=110, home=+document.getElementById('home').value/100
+  P=Array.from({length:N},(_,i)=>{const a=Math.random()*Math.PI*2,still=Math.random()<home; return {x:R+Math.random()*(App.w-2*R),y:top+R+Math.random()*(App.h-top-gh-2*R),vx:still?0:Math.cos(a)*40,vy:still?0:Math.sin(a)*40,s:i<3?1:0,d:0}}); hist=[]; t=0 }
+reset(); ['reset','home'].forEach(id=>document.getElementById(id).addEventListener(id==='home'?'change':'click',reset))
+App.loop(dt=>{
+  const top=50, gh=110, H=App.h-gh, p=+document.getElementById('p').value/100*(document.getElementById('mask').checked?0.35:1)
+  t+=dt
+  for(const a of P){ a.x+=a.vx*dt; a.y+=a.vy*dt; if(a.x<R||a.x>App.w-R)a.vx*=-1; if(a.y<top+R||a.y>H-R)a.vy*=-1; a.x=Math.max(R,Math.min(App.w-R,a.x)); a.y=Math.max(top+R,Math.min(H-R,a.y))
+    if(a.s===1){ a.d+=dt; if(a.d>SICK_DAYS/2)a.s=2 } }
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){ const a=P[i],b=P[j]; if(Math.abs(a.x-b.x)>2*R||Math.abs(a.y-b.y)>2*R)continue
+    if(Math.hypot(a.x-b.x,a.y-b.y)<2*R){ if(a.s===1&&b.s===0&&Math.random()<p)b.s=1; else if(b.s===1&&a.s===0&&Math.random()<p)a.s=1
+      if(a.vx||a.vy){const tx=a.vx;a.vx=b.vx||-a.vx;b.vx=tx;const ty=a.vy;a.vy=b.vy||-a.vy;b.vy=ty} } }
+  const c=[0,0,0]; P.forEach(a=>c[a.s]++); if(hist.length<2000&&(hist.length<1||t>hist.length*0.1)) hist.push(c.slice())
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  const col=['#999','#e44','#4c6']
+  for(const a of P){ctx.fillStyle=col[a.s];ctx.beginPath();ctx.arc(a.x,a.y,R,0,7);ctx.fill()}
+  const gy=App.h-gh+10, gw=App.w-20, n=Math.max(hist.length,200)
+  ctx.fillStyle='#111';ctx.fillRect(10,gy,gw,gh-20)
+  hist.forEach((h,k)=>{ const x=10+k/n*gw, w=gw/n+1; let y=gy+gh-20; for(const s of [1,0,2]){ const hh=h[s]/N*(gh-20); ctx.fillStyle=col[s];ctx.fillRect(x,y-hh,w,hh); y-=hh } })
+  document.getElementById('info').textContent=`healthy ${c[0]}  sick ${c[1]}  recovered ${c[2]}`
+})
+</script></body></html>

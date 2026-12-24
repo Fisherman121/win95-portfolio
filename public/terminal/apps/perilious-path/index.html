@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perilous path</title><link rel="stylesheet" href="../common.css"></head><body>
+<canvas></canvas>
+<script src="../common.js"></script>
+<script>
+// Remember the safe path while it shows, then cross the field without stepping on a trap.
+const cv=document.querySelector('canvas'), ctx=App.canvas(cv)
+let level=1, best=+localStorage.getItem('path-best')||0, G, path, pos, phase, timer, msg
+function newLevel(){ const cols=Math.min(4+level,12), rows=Math.min(4+Math.floor(level/2),9)
+  G={cols,rows}; path=[]; let c=Math.random()*cols|0
+  for(let r=rows-1;r>=0;r--){ path.push([c,r]); if(r===0)break
+    if(Math.random()<0.6){ const dir=c===0?1:c===cols-1?-1:(Math.random()<.5?-1:1), n=1+(Math.random()*Math.min(3,cols-1)|0)
+      for(let i=0;i<n;i++){ const nc=c+dir; if(nc<0||nc>=cols)break; c=nc; path.push([c,r]) } } }
+  pos=null; phase='show'; timer=1.2+path.length*0.25; msg='Remember the path' }
+newLevel()
+const onPath=(c,r)=>path.some(p=>p[0]===c&&p[1]===r)
+function cell(){ const s=Math.min((App.w-20)/G.cols,(App.h-80)/G.rows); return {s,x:(App.w-s*G.cols)/2,y:60} }
+function step(c,r){ if(phase==='dead'){level=1;newLevel();return} if(phase==='win'){level++;newLevel();return} if(phase!=='walk')return
+  if(pos){ if(Math.abs(c-pos[0])+Math.abs(r-pos[1])!==1)return } else if(r!==G.rows-1) return
+  pos=[c,r]; if(!onPath(c,r)){phase='dead';msg='Trap! Tap to start over';return}
+  if(!G.walked)G.walked=[]; G.walked.push([c,r])
+  if(r===0){phase='win';msg='Made it. Tap for the next level'; if(level>best){best=level;localStorage.setItem('path-best',best)}} }
+cv.addEventListener('pointerdown',e=>{ const p=App.pos(e,cv), k=cell(), c=Math.floor((p.x-k.x)/k.s), r=Math.floor((p.y-k.y)/k.s); if(phase==='dead'||phase==='win'){step(0,0);return} if(c>=0&&r>=0&&c<G.cols&&r<G.rows)step(c,r) })
+addEventListener('keydown',e=>{ if(!pos&&phase==='walk')return; const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(d&&pos)step(pos[0]+d[0],pos[1]+d[1]) })
+App.loop(dt=>{
+  if(phase==='show'){ timer-=dt; if(timer<=0){phase='walk';msg='Start on the bottom row. Step only on the path';G.walked=[]} }
+  ctx.fillStyle='#000';ctx.fillRect(0,0,App.w,App.h)
+  const k=cell()
+  for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++){ let col='#1d1d1d'
+    if(phase==='show'&&onPath(c,r))col='#2a6';
+    if((phase==='dead'||phase==='win')&&onPath(c,r))col='#264';
+    if(G.walked&&G.walked.some(p=>p[0]===c&&p[1]===r))col='#3c8'
+    if(phase==='dead'&&pos&&pos[0]===c&&pos[1]===r)col='#c33'
+    ctx.fillStyle=col; ctx.fillRect(k.x+c*k.s+2,k.y+r*k.s+2,k.s-4,k.s-4) }
+  if(pos&&phase!=='dead'){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(k.x+(pos[0]+.5)*k.s,k.y+(pos[1]+.5)*k.s,k.s/4,0,7);ctx.fill()}
+  ctx.fillStyle='#ddd';ctx.font='15px monospace';ctx.textAlign='center';ctx.fillText(`Level ${level}   Best ${best}   ${msg}`,App.w/2,34)
+})
+</script></body></html>
