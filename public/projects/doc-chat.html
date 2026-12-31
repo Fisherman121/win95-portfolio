@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>doc-chat</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="wrap">
+<h1>doc-chat</h1>
+<p class="kind">Web app · 2026</p>
+<p class="summary">Open a PDF, Word or text file and ask questions about it. Answers come only from the document and point to the passages they used, with page numbers.</p>
+<img class="shot" src="img/doc-chat.jpg" alt="doc-chat answering a question about a sample staff handbook, with a link to the passage on page 2">
+<h2>What it does</h2>
+<ul><li>The file is read in the browser and is not uploaded. Only the passages that match a question go to the model.</li><li>Short documents are sent whole. Longer ones use keyword search (BM25) and meaning search (a small embedding model running in the browser), merged into one ranking.</li><li>Each answer links back to the passages it used, so it can be checked against the document.</li><li>Falls back to another model when one is out of free quota or too slow.</li></ul>
+<h2>Built with</h2>
+<ul class="stack"><li>JavaScript</li><li>pdf.js</li><li>Node.js</li><li>Gemini API</li><li>Render</li></ul>
+<h2>Links</h2>
+<p><a class="btn" href="https://doc-chat-2uyi.onrender.com" target="_blank" rel="noopener">Try it</a></p>
+</div>
+</body>
+</html>
