@@ -376,6 +376,66 @@
     "label": "Garbage Detection"
   },
   {
+    "name": "Ajanta",
+    "pic": "Ajanta",
+    "folderId": "Project",
+    "size": 200,
+    "type": ".exe",
+    "x": 50,
+    "y": 50,
+    "category": "Productivity",
+    "description": "Small 32-bit operating system written from scratch in Rust and assembly. Boots in the browser.",
+    "label": "Ajanta OS"
+  },
+  {
+    "name": "Monsoon",
+    "pic": "Monsoon",
+    "folderId": "Project",
+    "size": 800,
+    "type": ".exe",
+    "x": 51,
+    "y": 51,
+    "category": "Productivity",
+    "description": "Open-world multiplayer browser game set in a rainy island city.",
+    "label": "Monsoon City"
+  },
+  {
+    "name": "DocChat",
+    "pic": "DocChat",
+    "folderId": "Project",
+    "size": 300,
+    "type": ".exe",
+    "x": 52,
+    "y": 52,
+    "category": "Productivity",
+    "description": "Ask questions about a PDF or Word file. Answers cite the passages they came from.",
+    "label": "doc-chat"
+  },
+  {
+    "name": "Manim",
+    "pic": "Manim",
+    "folderId": "Project",
+    "size": 500,
+    "type": ".exe",
+    "x": 53,
+    "y": 53,
+    "category": "Productivity",
+    "description": "Turns a maths topic into a narrated animated explainer video.",
+    "label": "Maths Video Maker"
+  },
+  {
+    "name": "Shopify",
+    "pic": "Shopify",
+    "folderId": "Project",
+    "size": 1200,
+    "type": ".exe",
+    "x": 54,
+    "y": 54,
+    "category": "Productivity",
+    "description": "Three demo Shopify stores with custom themes: clothing, coffee and sarees.",
+    "label": "Shopify Stores"
+  },
+  {
     "name": "3dObject",
     "pic": "3dObject",
     "folderId": "Desktop",
