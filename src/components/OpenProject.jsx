@@ -1,4 +1,4 @@
-import { PROJECT_URLS, OWNER, RESUME_URL } from '../config';
+import { PROJECT_URLS, PROJECT_LABELS, MORE_PROJECTS, OWNER, RESUME_URL } from '../config';
 import UseContext from '../Context'
 import { useContext, useState } from "react";
 import Draggable from 'react-draggable'
@@ -20,7 +20,7 @@ function OpenProject() {
 
   const [iframeKey, setIframeKey] = useState(0);
   const [expandAddy, setExpandAddy] = useState(false);
-  const allIEPRojects = ['Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'PixelPic']
+  const allIEPRojects = ['Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'PixelPic', ...MORE_PROJECTS]
 
   const { 
     handleShow,
@@ -130,7 +130,7 @@ function OpenProject() {
     case 'IE': 
         return'https://www.google.com/search?igu=1';
        
-    default: return;
+    default: return PROJECT_URLS[projectName];
     }
   }
   return (
@@ -274,7 +274,7 @@ function OpenProject() {
                     }}
                   >
                     <p>
-                      {project}
+                      {PROJECT_LABELS[project] || project}
                     </p>
                     <span>
                       {handleFetchLinkDes(project)}

@@ -36,7 +36,14 @@ export const PROJECT_URLS = {
   Fortune: `${base}terminal/index.html`,
   Dos: `${base}dos/index.html`,
   CodeRun: `${base}coderun/index.html`,
+  Ajanta: `${base}projects/ajanta-os.html`,
+  Monsoon: `${base}projects/monsoon-city.html`,
+  DocChat: `${base}projects/doc-chat.html`,
+  Manim: `${base}projects/manim-explainer.html`,
+  Shopify: `${base}projects/shopify-stores.html`,
 };
+// Project pages added after the original set. Each opens its page in the Internet Explorer window.
+export const MORE_PROJECTS = ['Ajanta', 'Monsoon', 'DocChat', 'Manim', 'Shopify'];
 export const PROJECT_LABELS = {
   Nft: 'App Review Insights',
   Note: 'PR Bot',
@@ -46,6 +53,11 @@ export const PROJECT_LABELS = {
   Fortune: 'Terminal',
   Dos: 'DOS Prompt',
   CodeRun: 'Code Runner',
+  Ajanta: 'Ajanta OS',
+  Monsoon: 'Monsoon City',
+  DocChat: 'doc-chat',
+  Manim: 'Maths Video Maker',
+  Shopify: 'Shopify Stores',
 };
 export const RESUME_URL = OWNER.github;
 // Official video on Rick Astley's YouTube channel (embedded, not copied).
