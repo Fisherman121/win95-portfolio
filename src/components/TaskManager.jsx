@@ -1,3 +1,4 @@
+import { MORE_PROJECTS } from '../config';
 import UseContext from '../Context'
 import { useContext, useState } from "react";
 import Draggable from 'react-draggable'
@@ -41,7 +42,7 @@ function TaskManager() {
 
   const allState = ObjectState()
 
-  const bannedItems = ['Fortune', 'Dos', 'CodeRun', 'AiAgent', 'TaskManager', '3dObject', 'PixelPic', 'Nft', 'Note', 'IE']
+  const bannedItems = ['Fortune', 'Dos', 'CodeRun', 'AiAgent', 'TaskManager', '3dObject', 'PixelPic', 'Nft', 'Note', 'IE', ...MORE_PROJECTS]
 
   const activeStateAll = allState.filter(item => { // from objectState
     if(bannedItems.includes(item.name)) {

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths video maker</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Maths video maker</h1>
+<p class="kind">Video generator · 2026</p>
+<p class="summary">Type a maths topic and get a narrated, animated explainer video, drawn with Manim (the animation library made for 3Blue1Brown).</p>
+<video class="shot" src="video/halves-add-to-one.mp4" poster="img/manim-explainer.jpg" controls muted playsinline preload="none" style="width:100%;border:2px solid;border-color:#808080 #fff #fff #808080;display:block;margin:0 0 6px"></video>
+<p class="note">A sample render on why 1/2 + 1/4 + 1/8 + ... adds up to 1, shown here without its narration.</p>
+<h2>What it does</h2>
+<ul><li>Gemini first writes a lesson plan, then a storyboard that uses hand-built Manim scene templates: graphs, morphing equations, matrix grids, probability dots and more.</li><li>A checker rejects storyboards that won't work and sends the problems back to the model.</li><li>Each narration step is voiced first, and the animation for it is timed to the voice.</li><li>A quick low-resolution render runs first. Scenes that fail or look wrong are fixed and rendered again before the full-quality render.</li><li>Outputs the video, subtitles and the storyboard, which can be edited by hand and rendered again.</li></ul>
+<h2>Built with</h2>
+<ul class="stack"><li>Python</li><li>Manim</li><li>Gemini API</li><li>ffmpeg</li></ul>
+<h2>Links</h2>
+<p><span class="note">The code is in a private repository.</span></p>
+</div>
+</body>
+</html>

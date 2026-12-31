@@ -1,4 +1,4 @@
-import { PROJECT_URLS, OWNER, RESUME_URL, RICKROLL_URL } from '../../config';
+import { PROJECT_URLS, OWNER, RESUME_URL, RICKROLL_URL, MORE_PROJECTS } from '../../config';
 import MyComputer from '../../assets/pc.png'
 import About from '../../assets/ipng.png'
 import Resume from '../../assets/folder.png'
@@ -36,6 +36,11 @@ import patch from '../../assets/patch.png'
 import ThreedObject from '../../assets/3dObject.png'
 import Fortune from '../../assets/terminal.png'
 import DosIcon from '../../assets/dos.png'
+import AjantaIcon from '../../assets/ajanta.png'
+import MonsoonIcon from '../../assets/monsoon.png'
+import DocChatIcon from '../../assets/docchat.png'
+import ManimIcon from '../../assets/manim.png'
+import ShopifyIcon from '../../assets/shopify.png'
 import CodeRunIcon from '../../assets/coderun.png'
 import run from '../../assets/run.png'
 import backarrow from '../../assets/backarrow.png'
@@ -176,6 +181,21 @@ export function imageMapping (name, type) {
     case "Dos":
       return DosIcon;
 
+    case "Ajanta":
+      return AjantaIcon;
+
+    case "Monsoon":
+      return MonsoonIcon;
+
+    case "DocChat":
+      return DocChatIcon;
+
+    case "Manim":
+      return ManimIcon;
+
+    case "Shopify":
+      return ShopifyIcon;
+
     case "CodeRun":
       return CodeRunIcon;
 
@@ -314,7 +334,12 @@ export function handleDoubleClickiframe(name, setOpenProjectExpand, setProjectUr
         setBackTrackIe(prev => [...prev, 'https://www.google.com/search?igu=1']);
     break;
 
-    default: break; 
+    default:
+      if (MORE_PROJECTS.includes(name)) {
+        setProjectUrl(PROJECT_URLS[name]);
+        setBackTrackIe(prev => [...prev, PROJECT_URLS[name]]);
+      }
+      break;
   }
 }
 
@@ -367,7 +392,12 @@ export function handleDoubleTapiframeMobile(name, lastTapTime, setLastTapTime, s
         setBackTrackIe(prev => [...prev, 'https://www.google.com/search?igu=1']);
         break;
   
-      default: break; 
+      default:
+        if (MORE_PROJECTS.includes(name)) {
+          setProjectUrl(PROJECT_URLS[name]);
+          setBackTrackIe(prev => [...prev, PROJECT_URLS[name]]);
+        }
+        break;
     }
   }
   setLastTapTime(now);
@@ -387,7 +417,9 @@ export function handleDoubleClickEnterLink(name, handleshow) {
       handleshow('Github'); 
       break;
 
-    default: break; 
+    default:
+      if (MORE_PROJECTS.includes(name)) window.open(PROJECT_URLS[name], '_blank');
+      break;
   }
 }
 
@@ -404,7 +436,9 @@ if (now - lastTapTime < 300) {
     case 'Fortune': window.open(PROJECT_URLS.Fortune, '_blank'); break;
     case 'Dos': window.open(PROJECT_URLS.Dos, '_blank'); break;
     case 'CodeRun': window.open(PROJECT_URLS.CodeRun, '_blank'); break;
-    default: break; 
+    default:
+      if (MORE_PROJECTS.includes(name)) window.open(PROJECT_URLS[name], '_blank');
+      break;
   }
 }
 setLastTapTime(now);

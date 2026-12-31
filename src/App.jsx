@@ -27,7 +27,7 @@ import EmptyFolder from './components/EmptyFolder';
 import ErrorBtn from './components/ErrorBtn';
 import RightClickWindows from './components/RightClickWindows';
 import axios from 'axios';
-import { CHAT_HTTP_URL, CHAT_WS_URL, CHAT_ENABLED, PROJECT_URLS, PROJECT_LABELS } from './config';
+import { CHAT_HTTP_URL, CHAT_WS_URL, CHAT_ENABLED, PROJECT_URLS, PROJECT_LABELS, MORE_PROJECTS } from './config';
 import loadingSpin from './assets/loading.gif'
 import NewsApp from './components/NewsApp'
 import SpinningCat from './components/SpinningCat';
@@ -339,7 +339,7 @@ function App() {
       location.reload();
     }
     // add newer apps to desktops saved before they existed
-    const newApps = ['Fortune', 'Dos', 'CodeRun'];
+    const newApps = ['Fortune', 'Dos', 'CodeRun', ...MORE_PROJECTS];
     const missing = iconInfo.filter(i => newApps.includes(i.name) && !desktopIcon.find(d => d.name === i.name));
     if (missing.length) setDesktopIcon(prev => [...prev, ...missing]);
     // refresh renamed labels on desktops saved before the rename
@@ -1532,6 +1532,7 @@ function ObjectState() {
     { name: 'Fortune',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(224, 88, 43, 0.85)', size: 'small' },
     { name: 'Dos',         setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(0, 0, 170, 0.85)', size: 'small' },
     { name: 'CodeRun',     setter: setOpenProjectExpand,usestate: openProjectExpand,color: 'rgba(20, 120, 60, 0.85)', size: 'small' },
+    ...MORE_PROJECTS.map(name => ({ name, setter: setOpenProjectExpand, usestate: openProjectExpand, color: 'rgba(0, 159, 186, 0.85)', size: 'small' })),
     { name: 'Winamp',      setter: setWinampExpand,     usestate: WinampExpand,     color: 'rgba(105, 136, 145, 0.85)', size: 'small' },
     { name: 'ResumeFile',  setter: setResumeFileExpand, usestate: ResumeFileExpand, color: 'rgba(133, 165, 67, 0.85)', size: 'small' },
     { name: 'MineSweeper', setter: setMineSweeperExpand,usestate: MineSweeperExpand,color: 'rgba(187, 51, 48, 0.85)', size: 'small' },
@@ -1688,6 +1689,11 @@ function handleShow(name) {
         handleDoubleClickiframe('IE', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
         handleShow('Internet');
       }
+        const moreProject = MORE_PROJECTS.find(p => p.toLowerCase() === lowerCaseName);
+        if(moreProject) {
+        handleDoubleClickiframe(moreProject, setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
+        handleShow('Internet');
+      }
     } else {
       // Set other items to not focused
       if(item.type === 'userCreatedFolder') {
@@ -1703,7 +1709,7 @@ function handleShow(name) {
   if(tap.includes(name)) return;
   setStartActive(false);
 
-  const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Dos', 'CodeRun', 'Bitcoin', 'PixelPic','IE'];
+  const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Dos', 'CodeRun', 'Bitcoin', 'PixelPic','IE', ...MORE_PROJECTS];
   if (notToOpenList.includes(name)) return;
 
   setTap(prevTap => [...prevTap, name]);
@@ -1805,6 +1811,11 @@ function handleShowMobile(name) {
           handleDoubleClickiframe('IE', setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
           handleShow('Internet');
         }
+        const moreProject = MORE_PROJECTS.find(p => p.toLowerCase() === lowerCaseName);
+        if(moreProject) {
+          handleDoubleClickiframe(moreProject, setOpenProjectExpand, setProjectUrl, setBackTrackIe, setForwardTrackIe)
+          handleShow('Internet');
+        }
       }
       if(item.type === 'userCreatedFolder') {
         item.setter({ focusItem: false });
@@ -1817,7 +1828,7 @@ function handleShowMobile(name) {
     if(tap.includes(name)) return;
     setStartActive(false)
   
-    const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Dos', 'CodeRun', 'Bitcoin', 'PixelPic','IE'];
+    const notToOpenList = ['Run', 'Nft', 'Note', 'AiAgent', '3dObject', 'Fortune', 'Dos', 'CodeRun', 'Bitcoin', 'PixelPic','IE', ...MORE_PROJECTS];
     if (notToOpenList.includes(name)) return;
   
     setTap(prevTap => [...prevTap, name]);

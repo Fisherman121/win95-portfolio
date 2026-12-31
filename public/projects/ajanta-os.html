@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajanta</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Ajanta</h1>
+<p class="kind">Operating system · 2026</p>
+<p class="summary">A small 32-bit operating system for x86, written from scratch in Rust and assembly. It boots inside a web page, so it can be tried from a link.</p>
+<img class="shot" src="img/ajanta-os.jpg" alt="Ajanta desktop with the Terminal, Monitor and Mines windows open">
+<h2>What it does</h2>
+<ul><li>Two-stage bootloader in assembly, then a Rust kernel with paging, a heap and preemptive multitasking.</li><li>Programs run in user mode with their own address space and talk to the kernel through system calls. Includes fork, pipes, threads and signals.</li><li>Its own journaling file system, and its own TCP/IP stack on an NE2000 network driver, so <code>wget</code> downloads real files.</li><li>A window system with a taskbar and nine apps: Terminal, Files, Editor, a small web browser, Paint, Photos, Monitor, Mines and About.</li><li>Its own PNG and JPEG decoders. No third-party crates; the page only provides the emulated PC (v86).</li></ul>
+<h2>Built with</h2>
+<ul class="stack"><li>Rust</li><li>x86 assembly</li><li>v86</li><li>GitHub Pages</li></ul>
+<h2>Links</h2>
+<p><a class="btn" href="https://fisherman121.github.io/ajanta-os/" target="_blank" rel="noopener">Try it in the browser</a><a class="btn" href="https://github.com/Fisherman121/ajanta-os" target="_blank" rel="noopener">Source on GitHub</a></p>
+</div>
+</body>
+</html>
